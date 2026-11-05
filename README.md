@@ -2,33 +2,39 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>EMIRG Group — AI &amp; supply chain consulting for Canadian SMEs</title>
-<meta name="description" content="EMIRG Group helps Canadian manufacturers, 3PLs and distributors put AI to work in the systems they already run. Fixed-price audits, no-rip-and-replace integration, and live supply chain visibility." />
+<title>EMIRG Group — AI &amp; supply chain consulting for Canadian operators</title>
+<meta name="description" content="EMIRG Group helps Canadian manufacturers, 3PLs and distributors put AI to work in the systems they already run. Fixed-price readiness audits, no-rip-and-replace integration, and live supply chain visibility." />
+<meta property="og:title" content="EMIRG Group — AI &amp; supply chain consulting" />
+<meta property="og:description" content="Fixed-price AI readiness audits, integration into your existing ERP/TMS/WMS, and a live supply chain visibility platform. Built for Canadian mid-market operators." />
+<meta property="og:type" content="website" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;450;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;450;500;600&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --black:      #050607;
-    --panel:      #0B0D0F;
-    --panel-2:    #101317;
-    --line:       rgba(255,255,255,0.09);
-    --line-2:     rgba(255,255,255,0.16);
+    --black:      #060709;
+    --panel:      #0C0E11;
+    --panel-2:    #111418;
+    --panel-3:    #161A1F;
+    --line:       rgba(255,255,255,0.08);
+    --line-2:     rgba(255,255,255,0.15);
+    --line-3:     rgba(255,255,255,0.26);
     --white:      #FFFFFF;
-    --text:       #C8CFD8;
-    --text-dim:   #7E8894;
-    --text-faint: #565E68;
+    --text:       #CBD2DA;
+    --text-dim:   #828C99;
+    --text-faint: #58616C;
     --blue:       #0077FF;
-    --blue-lit:   #6FAAFF;
+    --blue-lit:   #7FB2FF;
     --green:      #00C896;
-    --amber:      #F0B429;
+    --amber:      #F5A524;
     --red:        #FF6B6B;
-    --maxw: 1180px;
+    --maxw: 1200px;
+    --gut: 36px;
   }
 
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
@@ -38,8 +44,7 @@
     background: var(--black);
     color: var(--text);
     font-family: 'IBM Plex Sans', system-ui, sans-serif;
-    font-size: 16px;
-    line-height: 1.6;
+    font-size: 16px; line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -49,355 +54,369 @@
 
   h1, h2, h3, h4 {
     font-family: 'Archivo', system-ui, sans-serif;
-    color: var(--white);
-    font-weight: 700;
-    letter-spacing: -0.028em;
-    line-height: 1.06;
+    color: var(--white); font-weight: 700;
+    letter-spacing: -0.03em; line-height: 1.05;
     text-wrap: balance;
   }
-
   a { color: inherit; text-decoration: none; }
   ::selection { background: var(--blue); color: #fff; }
   :focus-visible { outline: 2px solid var(--blue-lit); outline-offset: 3px; }
 
-  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 32px; }
-
-  /* ---------- utility type ---------- */
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gut); }
   .mono {
     font-family: 'IBM Plex Mono', ui-monospace, monospace;
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--text-faint);
-    font-weight: 500;
+    font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--text-faint); font-weight: 500;
   }
-  .rule { height: 1px; background: var(--line); border: 0; }
+
+  /* ---------- scroll progress ---------- */
+  #progress {
+    position: fixed; top: 0; left: 0; height: 2px; width: 0%;
+    background: linear-gradient(90deg, var(--blue), var(--blue-lit));
+    z-index: 100; transition: width 0.08s linear;
+  }
 
   /* ---------- nav ---------- */
   header {
-    position: sticky; top: 0; z-index: 50;
-    background: rgba(5,6,7,0.88);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    position: sticky; top: 0; z-index: 60;
+    background: rgba(6,7,9,0.9);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--line);
   }
-  .nav { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
   .logo {
-    font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 15px;
-    letter-spacing: 0.16em; color: var(--white);
+    font-family: 'Archivo', sans-serif; font-weight: 900; font-size: 15px;
+    letter-spacing: 0.18em; color: var(--white);
   }
-  .logo span { color: var(--blue-lit); }
-  .nav-links { display: flex; align-items: center; gap: 34px; }
-  .nav-links a {
-    font-size: 13.5px; color: var(--text-dim); font-weight: 450;
-    transition: color 0.15s ease;
-  }
+  .logo i { font-style: normal; color: var(--blue); }
+  .nav-links { display: flex; align-items: center; gap: 32px; }
+  .nav-links a { font-size: 13.5px; color: var(--text-dim); font-weight: 450; transition: color 0.15s ease; }
   .nav-links a:hover { color: var(--white); }
   .nav-cta {
-    border: 1px solid var(--line-2); padding: 8px 16px; border-radius: 2px;
+    border: 1px solid var(--line-2); padding: 9px 18px; border-radius: 2px;
     font-size: 13px; color: var(--white) !important; font-weight: 500;
-    transition: background 0.15s ease, border-color 0.15s ease;
+    transition: background 0.18s ease, border-color 0.18s ease;
   }
   .nav-cta:hover { background: var(--blue); border-color: var(--blue); }
-  .nav-toggle { display: none; background: none; border: 0; color: var(--white); font-size: 22px; cursor: pointer; line-height: 1; }
+  .nav-toggle { display: none; background: none; border: 0; color: var(--white); font-size: 21px; cursor: pointer; line-height: 1; padding: 6px; }
+
+  /* ---------- buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 26px; border-radius: 2px; font-size: 14px; font-weight: 500;
+    border: 1px solid var(--line-2); color: var(--white); background: transparent;
+    transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    cursor: pointer; font-family: inherit;
+  }
+  .btn:hover { background: rgba(255,255,255,0.055); border-color: var(--line-3); transform: translateY(-1px); }
+  .btn-primary { background: var(--blue); border-color: var(--blue); }
+  .btn-primary:hover { background: #1b87ff; border-color: #1b87ff; }
+  .arw { transition: transform 0.18s ease; }
+  .btn:hover .arw { transform: translateX(4px); }
 
   /* ---------- hero ---------- */
-  .hero { padding: 118px 0 96px; position: relative; }
+  .hero { padding: 112px 0 84px; position: relative; overflow: hidden; }
   .hero::before {
     content: ''; position: absolute; inset: 0;
     background:
-      linear-gradient(to right, var(--line) 1px, transparent 1px) 0 0 / 100px 100%,
-      radial-gradient(ellipse 720px 380px at 78% 8%, rgba(0,119,255,0.14), transparent 70%);
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 88%);
-    mask-image: linear-gradient(to bottom, #000 0%, transparent 88%);
-    opacity: 0.75; pointer-events: none;
+      linear-gradient(to right, var(--line) 1px, transparent 1px) 0 0 / 120px 100%,
+      linear-gradient(to bottom, var(--line) 1px, transparent 1px) 0 0 / 100% 120px,
+      radial-gradient(ellipse 760px 420px at 76% 2%, rgba(0,119,255,0.16), transparent 68%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 92%);
+    mask-image: linear-gradient(to bottom, #000 0%, transparent 92%);
+    opacity: 0.8; pointer-events: none;
   }
   .hero .wrap { position: relative; z-index: 1; }
-  .hero-eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 30px; }
-  .hero-eyebrow .dot {
-    width: 6px; height: 6px; border-radius: 50%; background: var(--green);
-    box-shadow: 0 0 10px var(--green); flex-shrink: 0;
-  }
-  h1 {
-    font-size: clamp(40px, 6.4vw, 78px);
-    font-weight: 800;
-    max-width: 17ch;
-    margin-bottom: 26px;
-  }
+  .hero-eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; flex-wrap: wrap; }
+  .pulse-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); flex-shrink: 0; }
+  h1 { font-size: clamp(42px, 6.6vw, 82px); font-weight: 800; max-width: 16ch; margin-bottom: 28px; }
   h1 em { font-style: normal; color: var(--blue-lit); }
-  .hero-sub {
-    font-size: clamp(16px, 1.6vw, 19px); max-width: 60ch; color: var(--text);
-    line-height: 1.62;
-  }
+  .hero-sub { font-size: clamp(16px, 1.55vw, 19px); max-width: 58ch; color: var(--text); line-height: 1.62; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 38px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 9px;
-    padding: 13px 24px; border-radius: 2px; font-size: 14px; font-weight: 500;
-    border: 1px solid var(--line-2); color: var(--white);
-    transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
-    cursor: pointer; font-family: inherit;
-  }
-  .btn:hover { background: rgba(255,255,255,0.06); transform: translateY(-1px); }
-  .btn-primary { background: var(--blue); border-color: var(--blue); }
-  .btn-primary:hover { background: #1a86ff; border-color: #1a86ff; }
-  .btn .arw { transition: transform 0.16s ease; }
-  .btn:hover .arw { transform: translateX(3px); }
 
-  /* ---------- signature: the gap ---------- */
-  .gap-panel {
-    margin-top: 72px; border: 1px solid var(--line); background: var(--panel);
-    padding: 34px 36px 30px;
+  /* ---------- ticker ---------- */
+  .ticker {
+    margin-top: 54px; border: 1px solid var(--line); background: var(--panel);
+    display: grid; grid-template-columns: auto 1fr; align-items: stretch;
   }
-  .gap-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
-  .gap-row { margin-bottom: 22px; }
-  .gap-label { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 9px; }
-  .gap-label span:first-child { font-size: 13.5px; color: var(--text); }
-  .gap-num {
-    font-family: 'Archivo', sans-serif; font-weight: 800; letter-spacing: -0.03em;
-    font-size: 22px; color: var(--white);
+  .ticker-tag {
+    display: flex; align-items: center; gap: 9px; padding: 0 20px;
+    border-right: 1px solid var(--line); white-space: nowrap;
   }
-  .gap-track { height: 3px; background: rgba(255,255,255,0.07); position: relative; }
-  .gap-fill { height: 100%; width: 0; transition: width 1.1s cubic-bezier(0.22,1,0.36,1); }
+  .ticker-items { display: flex; overflow-x: auto; scrollbar-width: none; }
+  .ticker-items::-webkit-scrollbar { display: none; }
+  .ti {
+    padding: 15px 24px; border-right: 1px solid var(--line); white-space: nowrap;
+    display: flex; align-items: baseline; gap: 10px; flex-shrink: 0;
+  }
+  .ti:last-child { border-right: 0; }
+  .ti-k { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: var(--text-faint); text-transform: uppercase; }
+  .ti-v { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15px; color: var(--white); letter-spacing: -0.015em; }
+  .ti-v.g { color: var(--green); } .ti-v.a { color: var(--amber); } .ti-v.r { color: var(--red); }
+
+  /* ---------- gap panel ---------- */
+  .gap-panel { margin-top: 20px; border: 1px solid var(--line); background: var(--panel); padding: 36px var(--gut) 32px; }
+  .gap-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+  .gap-row { margin-bottom: 24px; }
+  .gap-label { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; gap: 16px; }
+  .gap-label > span:first-child { font-size: 14px; color: var(--text); }
+  .gap-num { font-family: 'Archivo', sans-serif; font-weight: 800; letter-spacing: -0.035em; font-size: 24px; color: var(--white); }
+  .gap-track { height: 3px; background: rgba(255,255,255,0.07); }
+  .gap-fill { height: 100%; width: 0; transition: width 1.2s cubic-bezier(0.22,1,0.36,1); }
   .gap-fill.blue { background: var(--blue); }
   .gap-fill.green { background: var(--green); }
-  .gap-foot {
-    display: flex; align-items: center; gap: 14px; padding-top: 20px;
-    border-top: 1px solid var(--line); flex-wrap: wrap;
-  }
-  .gap-foot strong { color: var(--white); font-weight: 600; }
+  .gap-foot { display: flex; align-items: center; gap: 16px; padding-top: 22px; border-top: 1px solid var(--line); flex-wrap: wrap; }
   .gap-badge {
     font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em;
-    color: var(--blue-lit); border: 1px solid rgba(0,119,255,0.4);
-    padding: 4px 10px; text-transform: uppercase; white-space: nowrap;
+    color: var(--blue-lit); border: 1px solid rgba(0,119,255,0.42); padding: 5px 11px;
+    text-transform: uppercase; white-space: nowrap;
   }
-  .gap-foot p { font-size: 13.5px; color: var(--text-dim); flex: 1; min-width: 260px; }
+  .gap-foot p { font-size: 14px; color: var(--text-dim); flex: 1; min-width: 280px; }
 
   /* ---------- sections ---------- */
-  section { padding: 96px 0; border-top: 1px solid var(--line); }
-  .sec-head { margin-bottom: 52px; }
-  .sec-head .mono { display: block; margin-bottom: 16px; }
-  h2 { font-size: clamp(28px, 3.6vw, 42px); max-width: 20ch; }
-  .sec-head p { margin-top: 18px; max-width: 62ch; font-size: 16.5px; color: var(--text-dim); }
+  section { padding: 104px 0; border-top: 1px solid var(--line); }
+  .sec-head { margin-bottom: 56px; max-width: 760px; }
+  .sec-head .mono { display: block; margin-bottom: 18px; }
+  h2 { font-size: clamp(29px, 3.8vw, 44px); max-width: 19ch; }
+  .sec-head p { margin-top: 20px; font-size: 16.5px; color: var(--text-dim); }
 
-  /* ---------- who we serve ---------- */
-  .serve-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-  .serve-cell { background: var(--black); padding: 30px 28px; }
-  .serve-cell h3 { font-size: 17px; margin-bottom: 10px; letter-spacing: -0.02em; }
-  .serve-cell p { font-size: 14.5px; color: var(--text-dim); }
-  .serve-stat {
-    font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 34px;
-    color: var(--white); letter-spacing: -0.035em; display: block; margin-bottom: 6px;
+  .grid-line { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+  .cell { background: var(--black); padding: 32px 30px; }
+
+  .stat {
+    font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 38px; color: var(--white);
+    letter-spacing: -0.04em; display: block; margin-bottom: 8px; line-height: 1;
   }
+  .cell h3 { font-size: 17px; margin-bottom: 10px; letter-spacing: -0.02em; }
+  .cell p { font-size: 14.5px; color: var(--text-dim); }
+
+  /* ---------- fit list ---------- */
+  .fit { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 20px; }
+  .fit-col { background: var(--panel); padding: 30px 32px; }
+  .fit-col h4 { font-size: 15px; margin-bottom: 18px; letter-spacing: -0.01em; }
+  .fit-col h4 .mk { font-family: 'IBM Plex Mono', monospace; margin-right: 8px; }
+  .fit-col.yes h4 .mk { color: var(--green); }
+  .fit-col.no h4 .mk { color: var(--text-faint); }
+  .fit-col ul { list-style: none; }
+  .fit-col li { font-size: 14.5px; color: var(--text-dim); padding: 11px 0; border-top: 1px solid var(--line); }
 
   /* ---------- services ---------- */
-  .ind-switch { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; }
+  .ind-switch { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
   .ind-chip {
     font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.06em;
-    padding: 7px 13px; border: 1px solid var(--line); color: var(--text-dim);
+    padding: 8px 14px; border: 1px solid var(--line); color: var(--text-dim);
     background: transparent; cursor: pointer; transition: all 0.15s ease;
   }
-  .ind-chip:hover { border-color: var(--line-2); color: var(--white); }
-  .ind-chip.on { background: var(--white); border-color: var(--white); color: #000; font-weight: 500; }
+  .ind-chip:hover { border-color: var(--line-3); color: var(--white); }
+  .ind-chip.on { background: var(--white); border-color: var(--white); color: #000; font-weight: 600; }
+  .switch-hint { font-size: 13px; color: var(--text-faint); margin-bottom: 36px; }
 
-  .svc { border: 1px solid var(--line); background: var(--panel); margin-bottom: 20px; }
-  .svc-top {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+  .svc {
+    border: 1px solid var(--line); background: var(--panel); margin-bottom: 20px;
+    transition: border-color 0.2s ease;
   }
-  .svc-left { padding: 34px 36px; border-right: 1px solid var(--line); }
-  .svc-right { padding: 34px 36px; background: var(--panel-2); }
-  .svc-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+  .svc:hover { border-color: var(--line-2); }
+  .svc-top { display: grid; grid-template-columns: 1fr 1fr; }
+  .svc-left { padding: 38px var(--gut); border-right: 1px solid var(--line); }
+  .svc-right { padding: 38px var(--gut); background: var(--panel-2); }
+  .svc-meta { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-bottom: 20px; }
   .tag {
     font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em;
-    text-transform: uppercase; padding: 4px 9px; border: 1px solid var(--line-2); color: var(--text-dim);
+    text-transform: uppercase; padding: 5px 10px; border: 1px solid var(--line-2); color: var(--text-dim);
   }
   .tag.lit { color: var(--blue-lit); border-color: rgba(0,119,255,0.45); }
   .tag.pos { color: var(--green); border-color: rgba(0,200,150,0.4); }
-  .svc h3 { font-size: 26px; margin-bottom: 14px; }
-  .svc-why { font-size: 15px; color: var(--text); margin-bottom: 24px; }
+  .svc h3 { font-size: clamp(24px, 2.6vw, 30px); margin-bottom: 16px; }
+  .svc-why { font-size: 15px; color: var(--text); margin-bottom: 26px; }
   .svc-why strong { color: var(--white); font-weight: 600; }
   .steps { border-top: 1px solid var(--line); }
-  .step { display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .step { display: flex; gap: 18px; padding: 15px 0; border-bottom: 1px solid var(--line); }
   .step:last-child { border-bottom: 0; }
-  .step-n {
-    font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--text-faint);
-    padding-top: 3px; flex-shrink: 0; letter-spacing: 0.08em;
-  }
+  .step-n { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--text-faint); padding-top: 4px; flex-shrink: 0; letter-spacing: 0.08em; }
   .step-b { font-size: 14.5px; color: var(--text-dim); }
-  .step-b b { color: var(--white); font-weight: 600; display: block; font-size: 15px; margin-bottom: 2px; letter-spacing: -0.01em; }
-  .usecase {
-    border-left: 2px solid var(--blue); padding: 4px 0 4px 18px; margin-bottom: 26px;
-    min-height: 92px;
-  }
-  .usecase .mono { display: block; margin-bottom: 8px; color: var(--blue-lit); }
-  .usecase p { font-size: 15px; color: var(--text); }
-  .deliv { list-style: none; }
-  .deliv li {
-    font-size: 14px; color: var(--text-dim); padding: 9px 0 9px 20px; position: relative;
-    border-top: 1px solid var(--line);
-  }
-  .deliv li::before {
-    content: ''; position: absolute; left: 0; top: 17px;
-    width: 6px; height: 1px; background: var(--text-faint);
-  }
-  .svc-foot {
-    display: flex; justify-content: space-between; align-items: center; gap: 20px;
-    padding: 18px 36px; border-top: 1px solid var(--line); flex-wrap: wrap;
-  }
+  .step-b b { color: var(--white); font-weight: 600; display: block; font-size: 15px; margin-bottom: 3px; letter-spacing: -0.012em; }
+  .usecase { border-left: 2px solid var(--blue); padding: 6px 0 6px 20px; margin-bottom: 28px; }
+  .usecase .mono { display: block; margin-bottom: 9px; color: var(--blue-lit); }
+  .usecase p { font-size: 15px; color: var(--text); transition: opacity 0.22s ease; }
+  .deliv { list-style: none; margin-top: 14px; }
+  .deliv li { font-size: 14px; color: var(--text-dim); padding: 10px 0 10px 22px; position: relative; border-top: 1px solid var(--line); }
+  .deliv li::before { content: ''; position: absolute; left: 0; top: 19px; width: 7px; height: 1px; background: var(--text-faint); }
+  .svc-foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px var(--gut); border-top: 1px solid var(--line); flex-wrap: wrap; }
   .price { font-size: 14px; color: var(--text-dim); }
-  .price b { font-family: 'Archivo', sans-serif; color: var(--white); font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
+  .price b { font-family: 'Archivo', sans-serif; color: var(--white); font-weight: 700; font-size: 19px; letter-spacing: -0.025em; }
 
-  /* ---------- add-ons ---------- */
-  .addon-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-  .addon { background: var(--black); padding: 26px 24px; }
-  .addon h4 { font-size: 15.5px; margin-bottom: 8px; letter-spacing: -0.015em; }
-  .addon p { font-size: 14px; color: var(--text-dim); }
+  /* ---------- engagement timeline ---------- */
+  .tl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .tl-step { background: var(--panel); padding: 30px 26px; position: relative; }
+  .tl-step .mono { display: block; margin-bottom: 14px; color: var(--blue-lit); }
+  .tl-step h4 { font-size: 16.5px; margin-bottom: 10px; letter-spacing: -0.02em; }
+  .tl-step p { font-size: 14px; color: var(--text-dim); }
+  .tl-bar { height: 2px; background: var(--blue); width: 0; transition: width 0.9s cubic-bezier(0.22,1,0.36,1); margin-bottom: 20px; }
 
   /* ---------- calculator ---------- */
-  .calc { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
-  .calc-in, .calc-out { background: var(--panel); padding: 34px 36px; }
-  .calc-out { background: var(--panel-2); }
-  .field { margin-bottom: 22px; }
-  .field label { display: block; font-size: 13px; color: var(--text-dim); margin-bottom: 8px; }
-  .field input, .field select {
+  .calc { display: grid; grid-template-columns: 0.88fr 1.12fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .calc-in { background: var(--panel); padding: 36px var(--gut); }
+  .calc-out { background: var(--panel-2); padding: 36px var(--gut); }
+  .field { margin-bottom: 24px; }
+  .field:last-child { margin-bottom: 0; }
+  .field label { display: block; font-size: 13px; color: var(--text-dim); margin-bottom: 9px; }
+  .field input, .field select, textarea {
     width: 100%; background: var(--black); border: 1px solid var(--line-2); color: var(--white);
-    padding: 12px 14px; font-family: 'IBM Plex Sans', sans-serif; font-size: 15px; border-radius: 2px;
-    appearance: none;
+    padding: 13px 15px; font-family: 'IBM Plex Sans', sans-serif; font-size: 15px;
+    border-radius: 2px; appearance: none; transition: border-color 0.15s ease;
   }
   .field select {
-    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath fill='%237E8894' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
-    background-repeat: no-repeat; background-position: right 14px center;
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath fill='%23828C99' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 15px center; padding-right: 36px;
   }
-  .field input:focus, .field select:focus { border-color: var(--blue); outline: none; }
-  .calc-line {
-    display: flex; justify-content: space-between; align-items: baseline;
-    padding: 15px 0; border-bottom: 1px solid var(--line);
-  }
-  .calc-line:last-of-type { border-bottom: 0; }
+  .field input:focus, .field select:focus, textarea:focus { border-color: var(--blue); outline: none; }
+  .calc-line { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 17px 0; border-bottom: 1px solid var(--line); }
+  .calc-line:first-child { padding-top: 0; }
   .calc-line span { font-size: 14px; color: var(--text-dim); }
-  .calc-line b {
-    font-family: 'Archivo', sans-serif; font-size: 21px; color: var(--white);
-    font-weight: 700; letter-spacing: -0.025em;
-  }
+  .calc-line b { font-family: 'Archivo', sans-serif; font-size: 23px; color: var(--white); font-weight: 700; letter-spacing: -0.03em; white-space: nowrap; }
   .calc-line b.pos { color: var(--green); }
-  .calc-note { font-size: 12.5px; color: var(--text-faint); margin-top: 18px; line-height: 1.55; }
+  .calc-note { font-size: 12.5px; color: var(--text-faint); margin-top: 20px; line-height: 1.6; }
 
   /* ---------- live signals ---------- */
   .live-badge { display: inline-flex; align-items: center; gap: 7px; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; color: var(--green); text-transform: uppercase; }
-  .live-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--green); animation: pulse 2.2s infinite; }
-  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
+  .live-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--green); animation: pulse 2.4s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.22; } }
 
-  .signal-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
-  .signal-box { background: var(--panel); padding: 28px 30px; }
-  .signal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .signal-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .signal-box { background: var(--panel); padding: 30px 32px; }
+  .signal-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 22px; }
   .signal-head h4 { font-size: 15px; letter-spacing: -0.01em; }
-  .port-list, .fx-list { display: flex; flex-direction: column; }
-  .port-row, .fx-row {
-    display: flex; justify-content: space-between; align-items: center; gap: 14px;
-    padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px;
-  }
+  .port-row, .fx-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
   .port-row:last-child, .fx-row:last-child { border-bottom: 0; }
   .port-name { color: var(--white); font-weight: 500; }
-  .port-cond { color: var(--text-faint); font-size: 12.5px; font-family: 'IBM Plex Mono', monospace; }
-  .risk { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border: 1px solid currentColor; }
+  .port-cond { color: var(--text-faint); font-size: 12.5px; font-family: 'IBM Plex Mono', monospace; margin-top: 2px; }
+  .risk { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 9px; border: 1px solid currentColor; white-space: nowrap; }
   .risk.low { color: var(--green); } .risk.mod { color: var(--amber); } .risk.high { color: var(--red); }
   .fx-pair { font-family: 'IBM Plex Mono', monospace; color: var(--text-dim); font-size: 13px; letter-spacing: 0.04em; }
-  .fx-val { font-family: 'Archivo', sans-serif; font-weight: 600; color: var(--white); font-size: 16px; letter-spacing: -0.01em; }
-  .updated { font-size: 11.5px; color: var(--text-faint); margin-top: 16px; font-family: 'IBM Plex Mono', monospace; }
+  .fx-val { font-family: 'Archivo', sans-serif; font-weight: 600; color: var(--white); font-size: 16px; letter-spacing: -0.015em; }
+  .updated { font-size: 11.5px; color: var(--text-faint); margin-top: 18px; font-family: 'IBM Plex Mono', monospace; }
+  .skel { font-size: 14px; color: var(--text-faint); }
 
   /* ---------- market ---------- */
-  .brief { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-  .brief-item { background: var(--panel); padding: 30px 28px; }
-  .brief-item .mono { display: block; margin-bottom: 14px; }
-  .brief-item h4 { font-size: 17px; margin-bottom: 12px; letter-spacing: -0.02em; line-height: 1.25; }
+  .brief-item { background: var(--panel); padding: 32px 30px; }
+  .brief-item .mono { display: block; margin-bottom: 16px; }
+  .brief-fig { font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 42px; color: var(--white); letter-spacing: -0.045em; line-height: 1; margin-bottom: 6px; display: block; }
+  .brief-fig.a { color: var(--amber); }
+  .brief-fig.r { color: var(--red); }
+  .brief-delta { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: var(--text-faint); margin-bottom: 16px; display: block; }
+  .brief-item h4 { font-size: 17px; margin-bottom: 12px; letter-spacing: -0.022em; line-height: 1.26; }
   .brief-item p { font-size: 14.5px; color: var(--text-dim); }
-  .brief-fig {
-    font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 40px; color: var(--white);
-    letter-spacing: -0.04em; line-height: 1; margin-bottom: 4px; display: block;
+  .source-note { font-size: 12.5px; color: var(--text-faint); margin-top: 24px; line-height: 1.65; }
+  .source-note a { color: var(--text-dim); text-decoration: underline; text-underline-offset: 2px; }
+  .source-note a:hover { color: var(--blue-lit); }
+
+  /* ---------- principles ---------- */
+  .prin { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .prin-item { background: var(--panel); padding: 32px 34px; }
+  .prin-item .mono { display: block; margin-bottom: 14px; color: var(--blue-lit); }
+  .prin-item h4 { font-size: 18px; margin-bottom: 11px; letter-spacing: -0.025em; }
+  .prin-item p { font-size: 14.5px; color: var(--text-dim); }
+
+  /* ---------- faq ---------- */
+  .faq { border: 1px solid var(--line); background: var(--panel); }
+  details { border-bottom: 1px solid var(--line); }
+  details:last-child { border-bottom: 0; }
+  summary {
+    list-style: none; cursor: pointer; padding: 22px var(--gut);
+    display: flex; justify-content: space-between; align-items: center; gap: 20px;
+    font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 16.5px; color: var(--white);
+    letter-spacing: -0.02em; transition: background 0.15s ease;
   }
-  .brief-fig.up { color: var(--amber); }
-  .source-note { font-size: 12.5px; color: var(--text-faint); margin-top: 22px; max-width: 88ch; line-height: 1.6; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { background: var(--panel-2); }
+  summary::after {
+    content: '+'; font-family: 'IBM Plex Mono', monospace; font-size: 19px;
+    color: var(--text-faint); flex-shrink: 0; transition: transform 0.2s ease, color 0.2s ease;
+  }
+  details[open] summary::after { transform: rotate(45deg); color: var(--blue-lit); }
+  .faq-body { padding: 0 var(--gut) 24px; font-size: 15px; color: var(--text-dim); max-width: 78ch; }
 
   /* ---------- contact ---------- */
   .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
-  .contact h2 { margin-bottom: 20px; }
-  .contact-p { font-size: 16.5px; color: var(--text-dim); margin-bottom: 32px; max-width: 46ch; }
-  .contact-meta { border-top: 1px solid var(--line); padding-top: 22px; }
-  .contact-meta div { display: flex; justify-content: space-between; padding: 11px 0; font-size: 14.5px; border-bottom: 1px solid var(--line); }
+  .contact h2 { margin-bottom: 22px; }
+  .contact-p { font-size: 16.5px; color: var(--text-dim); margin-bottom: 34px; max-width: 44ch; }
+  .contact-meta { border-top: 1px solid var(--line); }
+  .contact-meta div { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; font-size: 14.5px; border-bottom: 1px solid var(--line); }
   .contact-meta span:first-child { color: var(--text-faint); }
-  .contact-meta a, .contact-meta span:last-child { color: var(--white); }
+  .contact-meta a, .contact-meta span:last-child { color: var(--white); text-align: right; }
   .contact-meta a:hover { color: var(--blue-lit); }
-  form { border: 1px solid var(--line); background: var(--panel); padding: 32px 34px; }
-  textarea {
-    width: 100%; background: var(--black); border: 1px solid var(--line-2); color: var(--white);
-    padding: 12px 14px; font-family: 'IBM Plex Sans', sans-serif; font-size: 15px; border-radius: 2px;
-    resize: vertical; min-height: 104px;
-  }
-  textarea:focus { border-color: var(--blue); outline: none; }
+  form { border: 1px solid var(--line); background: var(--panel); padding: 34px var(--gut); }
+  textarea { resize: vertical; min-height: 108px; }
 
   /* ---------- footer ---------- */
-  footer { border-top: 1px solid var(--line); padding: 40px 0; }
-  .foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+  footer { border-top: 1px solid var(--line); padding: 44px 0; }
+  .foot { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
   .foot p { font-size: 13px; color: var(--text-faint); }
+  .foot a:hover { color: var(--blue-lit); }
 
   /* ---------- reveal ---------- */
-  .rev { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22,1,0.36,1); }
+  .rev { opacity: 0; transform: translateY(16px); transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22,1,0.36,1); }
   .rev.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .rev { opacity: 1; transform: none; } }
 
   /* ---------- responsive ---------- */
-  @media (max-width: 1000px) {
-    .serve-grid, .brief { grid-template-columns: 1fr; }
-    .addon-grid { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 1040px) {
+    .g3, .g4, .tl, .prin { grid-template-columns: repeat(2, 1fr); }
     .svc-top, .calc, .signal-grid, .contact { grid-template-columns: 1fr; }
     .svc-left { border-right: 0; border-bottom: 1px solid var(--line); }
-    .contact { gap: 40px; }
+    .contact { gap: 44px; }
   }
-  @media (max-width: 720px) {
-    .wrap { padding: 0 20px; }
+  @media (max-width: 760px) {
+    :root { --gut: 22px; }
     .nav-links {
-      position: fixed; inset: 66px 0 auto 0; background: var(--black);
+      position: fixed; inset: 72px 0 auto 0; background: var(--black);
       border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch;
-      gap: 0; padding: 8px 20px 20px; display: none;
+      gap: 0; padding: 8px 22px 22px; display: none; max-height: calc(100vh - 72px); overflow-y: auto;
     }
     .nav-links.open { display: flex; }
-    .nav-links a { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
-    .nav-cta { border: 1px solid var(--line-2); text-align: center; margin-top: 14px; }
+    .nav-links a { padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+    .nav-cta { border: 1px solid var(--line-2); text-align: center; margin-top: 16px; }
     .nav-toggle { display: block; }
-    .hero { padding: 76px 0 64px; }
+    .hero { padding: 68px 0 56px; }
     section { padding: 72px 0; }
-    .addon-grid { grid-template-columns: 1fr; }
-    .svc-left, .svc-right, .calc-in, .calc-out, .signal-box, .gap-panel, form { padding: 26px 22px; }
-    .svc-foot { padding: 18px 22px; }
-    .usecase { min-height: 0; }
+    .g3, .g4, .tl, .prin, .fit { grid-template-columns: 1fr; }
+    .ticker { grid-template-columns: 1fr; }
+    .ticker-tag { border-right: 0; border-bottom: 1px solid var(--line); padding: 13px 22px; }
+    .calc-line b { font-size: 20px; }
   }
 </style>
 </head>
 <body>
 
+<div id="progress"></div>
+
 <header>
   <div class="wrap nav">
-    <a href="#top" class="logo">EMIRG<span>.</span>GROUP</a>
+    <a href="#top" class="logo">EMIRG<i>.</i>GROUP</a>
     <nav class="nav-links" id="navlinks">
-      <a href="#approach">Approach</a>
+      <a href="#fit">Who it's for</a>
       <a href="#services">Services</a>
+      <a href="#engagement">How it runs</a>
       <a href="#payback">Payback</a>
-      <a href="#signals">Signals</a>
       <a href="#market">Why now</a>
+      <a href="#faq">FAQ</a>
       <a href="#contact" class="nav-cta">Book a call</a>
     </nav>
     <button class="nav-toggle" id="navtoggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
   </div>
 </header>
 
-<!-- ============ HERO ============ -->
+<!-- ================= HERO ================= -->
 <div class="hero" id="top">
   <div class="wrap">
     <div class="hero-eyebrow">
-      <span class="dot"></span>
+      <span class="pulse-dot"></span>
       <span class="mono">AI integration &amp; supply chain — Ontario, serving Canada</span>
     </div>
 
-    <h1>Nearly every operator plans to use AI. Almost none have a <em>plan</em>.</h1>
+    <h1>Most operators have deployed AI. Few have a <em>plan</em>.</h1>
 
     <p class="hero-sub">
       EMIRG Group closes that gap for Canadian manufacturers, 3PLs and distributors — the companies
@@ -411,79 +430,113 @@
       <a href="#services" class="btn">See how we work</a>
     </div>
 
-    <!-- Signature element: the gap -->
+    <!-- live ticker -->
+    <div class="ticker rev">
+      <div class="ticker-tag">
+        <span class="live-badge"><span class="live-dot"></span>Signal</span>
+      </div>
+      <div class="ticker-items" id="ticker">
+        <div class="ti"><span class="ti-k">Loading live market data</span></div>
+      </div>
+    </div>
+
+    <!-- signature: the gap -->
     <div class="gap-panel rev">
       <div class="gap-head">
-        <span class="mono">The opening — supply chain leaders surveyed</span>
-        <span class="mono">ABI Research · Gartner</span>
+        <span class="mono">The opening — supply chain organizations surveyed</span>
+        <span class="mono">Gartner, 2025–26</span>
       </div>
 
       <div class="gap-row">
         <div class="gap-label">
-          <span>Plan to deploy AI within two years</span>
-          <span class="gap-num">94%</span>
+          <span>Have deployed generative AI in the supply chain</span>
+          <span class="gap-num">72%</span>
         </div>
-        <div class="gap-track"><div class="gap-fill blue" data-w="94"></div></div>
+        <div class="gap-track"><div class="gap-fill blue" data-w="72"></div></div>
       </div>
 
       <div class="gap-row">
         <div class="gap-label">
-          <span>Have a formal AI strategy today</span>
+          <span>Have a formal, documented AI strategy</span>
           <span class="gap-num">23%</span>
         </div>
         <div class="gap-track"><div class="gap-fill green" data-w="23"></div></div>
       </div>
 
       <div class="gap-foot">
-        <span class="gap-badge">71-point gap</span>
-        <p>Enterprise vendors are chasing the largest accounts. Mid-market operators are left to close this on their own — which is exactly the work we do.</p>
+        <span class="gap-badge">49-point gap</span>
+        <p>The tools are already in the building. Governing them, measuring them and scaling the ones that work is the part nobody has staffed — and it's the part we do.</p>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ============ WHO WE SERVE ============ -->
-<section id="approach">
+<!-- ================= WHO IT'S FOR ================= -->
+<section id="fit">
   <div class="wrap">
     <div class="sec-head rev">
       <span class="mono">Who we work with</span>
       <h2>Built for the mid-market, not scaled down from enterprise.</h2>
       <p>
         Vendor-neutral, senior-delivered, and priced at boutique rates instead of Big Four rates.
-        Every engagement is led by the person who scoped it.
+        The person who scopes your engagement is the person who delivers it.
       </p>
     </div>
 
-    <div class="serve-grid rev">
-      <div class="serve-cell">
-        <span class="serve-stat">$2M–$50M</span>
-        <h3>Annual revenue</h3>
-        <p>Manufacturers, 3PLs, freight forwarders and distributors with real operational complexity and no dedicated AI team.</p>
+    <div class="grid-line g3 rev">
+      <div class="cell">
+        <span class="stat" data-count="50" data-prefix="$" data-suffix="M">$50M</span>
+        <h3>Up to roughly $50M revenue</h3>
+        <p>From about $2M upward — manufacturers, 3PLs, freight forwarders and distributors with real operational complexity and no dedicated AI team.</p>
       </div>
-      <div class="serve-cell">
-        <span class="serve-stat">50–1,000</span>
-        <h3>Employees</h3>
-        <p>Large enough that manual planning is costing you money, small enough that a six-figure platform rollout isn't the answer.</p>
+      <div class="cell">
+        <span class="stat" data-count="1000" data-suffix="">1,000</span>
+        <h3>Up to about 1,000 employees</h3>
+        <p>Large enough that manual planning is costing you money, small enough that a multi-year platform rollout isn't the answer.</p>
       </div>
-      <div class="serve-cell">
-        <span class="serve-stat">8</span>
+      <div class="cell">
+        <span class="stat" data-count="8">8</span>
         <h3>Industries served</h3>
-        <p>3PL, manufacturing, automotive, cold chain, retail and e-commerce, food and beverage, healthcare logistics, and customs.</p>
+        <p>3PL and freight, manufacturing, automotive, cold chain, retail and e-commerce, food and beverage, healthcare logistics, and customs.</p>
+      </div>
+    </div>
+
+    <div class="fit rev">
+      <div class="fit-col yes">
+        <h4><span class="mk">✓</span>We're probably a fit if</h4>
+        <ul>
+          <li>Your planners rebuild the same forecast in Excel every week</li>
+          <li>You find out a shipment is late from the customer, not your system</li>
+          <li>You've bought AI features inside your ERP and nobody uses them</li>
+          <li>Tariff and origin questions now change your landed cost materially</li>
+          <li>You have data, but nobody has checked whether it's usable</li>
+        </ul>
+      </div>
+      <div class="fit-col no">
+        <h4><span class="mk">✕</span>We're probably not if</h4>
+        <ul>
+          <li>You want a chatbot on your website</li>
+          <li>You're looking for the cheapest hourly rate available</li>
+          <li>You need someone to replace your ERP — we work on top of it</li>
+          <li>You want a model built with no access to your operational data</li>
+          <li>You need the decision made this week with no discovery</li>
+        </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ SERVICES ============ -->
+<!-- ================= SERVICES ================= -->
 <section id="services">
   <div class="wrap">
     <div class="sec-head rev">
       <span class="mono">Services</span>
       <h2>Three engagements. Each one earns the next.</h2>
-      <p>Pick your industry to see what each engagement looks like in your operation.</p>
+      <p>Most clients start with the audit and decide from there. Nothing commits you to the next step.</p>
     </div>
 
-    <div class="ind-switch rev" id="indswitch" role="tablist" aria-label="Select industry"></div>
+    <div class="ind-switch rev" id="indswitch" role="tablist" aria-label="Select your industry"></div>
+    <p class="switch-hint rev">Pick your industry — the examples below change to match.</p>
 
     <!-- 01 -->
     <div class="svc rev">
@@ -503,7 +556,7 @@
           <div class="steps">
             <div class="step"><span class="step-n">01</span><div class="step-b"><b>Discover</b>Structured interviews and a systems walkthrough across ops, planning and IT.</div></div>
             <div class="step"><span class="step-n">02</span><div class="step-b"><b>Assess</b>Data quality, integration readiness and process maturity scored against benchmarks.</div></div>
-            <div class="step"><span class="step-n">03</span><div class="step-b"><b>Prioritize</b>Every AI opportunity ranked by payback speed against implementation effort.</div></div>
+            <div class="step"><span class="step-n">03</span><div class="step-b"><b>Prioritize</b>Every opportunity ranked by payback speed against implementation effort.</div></div>
             <div class="step"><span class="step-n">04</span><div class="step-b"><b>Roadmap</b>Executive readout with a sequenced 12-month plan and budget ranges.</div></div>
           </div>
         </div>
@@ -513,7 +566,7 @@
             <p data-usecase="audit"></p>
           </div>
           <span class="mono">You receive</span>
-          <ul class="deliv" style="margin-top:12px">
+          <ul class="deliv">
             <li>Data quality and systems assessment across key operational areas</li>
             <li>AI readiness scorecard with benchmarking</li>
             <li>Prioritized roadmap of quick wins against strategic investments</li>
@@ -555,7 +608,7 @@
             <p data-usecase="integration"></p>
           </div>
           <span class="mono">You receive</span>
-          <ul class="deliv" style="margin-top:12px">
+          <ul class="deliv">
             <li>Current-state systems and data audit</li>
             <li>AI opportunity roadmap prioritized by ROI</li>
             <li>Pilot implementation of one to two highest-impact workflows</li>
@@ -599,7 +652,7 @@
             <p data-usecase="visibility"></p>
           </div>
           <span class="mono">You receive</span>
-          <ul class="deliv" style="margin-top:12px">
+          <ul class="deliv">
             <li>Multi-carrier and multi-tier data integration</li>
             <li>Real-time dashboard with exception alerts</li>
             <li>Predictive ETA modeling</li>
@@ -613,26 +666,74 @@
       </div>
     </div>
 
-    <div class="sec-head rev" style="margin:64px 0 28px">
+    <div class="sec-head rev" style="margin:68px 0 30px">
       <span class="mono">Add-on modules</span>
       <h2 style="font-size:clamp(22px,2.4vw,28px)">Delivered inside an integration or platform engagement.</h2>
     </div>
-    <div class="addon-grid rev">
-      <div class="addon"><h4>Demand Forecasting AI</h4><p>SKU-level forecasts that cut stockouts and excess inventory.</p></div>
-      <div class="addon"><h4>Route Optimization</h4><p>Dynamic load and route planning. Fewer kilometres, fewer missed windows.</p></div>
-      <div class="addon"><h4>Warehouse Automation Advisory</h4><p>Vendor-neutral automation ROI ranking for your facilities.</p></div>
-      <div class="addon"><h4>Custom AI Development</h4><p>Purpose-built tools — document AI, custom models, internal apps.</p></div>
+    <div class="grid-line g4 rev">
+      <div class="cell"><h3>Demand Forecasting AI</h3><p>SKU-level forecasts that cut stockouts and excess inventory.</p></div>
+      <div class="cell"><h3>Route Optimization</h3><p>Dynamic load and route planning. Fewer kilometres, fewer missed windows.</p></div>
+      <div class="cell"><h3>Warehouse Automation Advisory</h3><p>Vendor-neutral automation ROI ranking for your facilities.</p></div>
+      <div class="cell"><h3>Custom AI Development</h3><p>Purpose-built tools — document AI, custom models, internal apps.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ============ PAYBACK CALCULATOR ============ -->
+<!-- ================= ENGAGEMENT ================= -->
+<section id="engagement">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <span class="mono">How it runs</span>
+      <h2>What the first month actually looks like.</h2>
+      <p>No long procurement cycle, no discovery phase that bills for three months before you see anything.</p>
+    </div>
+
+    <div class="tl rev">
+      <div class="tl-step">
+        <div class="tl-bar" data-w="100"></div>
+        <span class="mono">Day 0</span>
+        <h4>A 30-minute call</h4>
+        <p>You describe where planning breaks down. We say whether this is work we should do, work you can do yourself, or work for someone else.</p>
+      </div>
+      <div class="tl-step">
+        <div class="tl-bar" data-w="100"></div>
+        <span class="mono">Week 1</span>
+        <h4>Scope and fixed price</h4>
+        <p>A one-page scope with a fixed fee, named deliverables and a decision date. If it's an audit, we can usually start the following week.</p>
+      </div>
+      <div class="tl-step">
+        <div class="tl-bar" data-w="100"></div>
+        <span class="mono">Weeks 2–3</span>
+        <h4>Discovery on site and in the data</h4>
+        <p>Interviews with ops, planning and IT, plus a read-only look at your actual records — not a questionnaire about them.</p>
+      </div>
+      <div class="tl-step">
+        <div class="tl-bar" data-w="100"></div>
+        <span class="mono">Week 4</span>
+        <h4>Readout and ranked roadmap</h4>
+        <p>An executive session with findings, a scored opportunity list and budget ranges. Yours to keep and act on, with or without us.</p>
+      </div>
+    </div>
+
+    <p class="source-note">
+      Canadian SMEs can sometimes offset part of a first engagement through federal innovation programs.
+      We'll flag what you might qualify for during scoping — we're not advisors on those programs, but we
+      know which ones come up.
+    </p>
+  </div>
+</section>
+
+<!-- ================= PAYBACK ================= -->
 <section id="payback">
   <div class="wrap">
     <div class="sec-head rev">
       <span class="mono">Estimate the payback</span>
       <h2>What would this return in your operation?</h2>
-      <p>Enter what you spend annually in the area you'd want to fix. The estimate uses the efficiency ranges we've scoped engagements against — treat it as a starting conversation, not a quote.</p>
+      <p>
+        Enter what you spend annually in the area you'd want to fix. Efficiency assumptions are anchored to
+        published benchmarks — McKinsey puts average logistics cost reduction for AI adopters near 12.7% and
+        inventory reduction near 20.3%, with forecast error improving 20–50%.
+      </p>
     </div>
 
     <div class="calc rev">
@@ -652,7 +753,7 @@
           <label for="calc-spend">Your annual spend in that area (CAD)</label>
           <input type="number" id="calc-spend" value="1200000" min="0" step="10000" />
         </div>
-        <div class="field" style="margin-bottom:0">
+        <div class="field">
           <label for="calc-size">Company size</label>
           <select id="calc-size">
             <option value="0.55">Under 100 employees</option>
@@ -673,7 +774,7 @@
   </div>
 </section>
 
-<!-- ============ LIVE SIGNALS ============ -->
+<!-- ================= SIGNALS ================= -->
 <section id="signals">
   <div class="wrap">
     <div class="sec-head rev">
@@ -688,7 +789,7 @@
           <h4>Port conditions</h4>
           <span class="live-badge"><span class="live-dot"></span>Live</span>
         </div>
-        <div class="port-list" id="ports"><p style="font-size:14px;color:var(--text-faint)">Loading port conditions…</p></div>
+        <div id="ports"><p class="skel">Loading port conditions…</p></div>
         <p class="updated" id="ports-updated"></p>
       </div>
 
@@ -697,7 +798,7 @@
           <h4>FX reference — base CAD</h4>
           <span class="live-badge"><span class="live-dot"></span>Live</span>
         </div>
-        <div class="fx-list" id="fx"><p style="font-size:14px;color:var(--text-faint)">Loading rates…</p></div>
+        <div id="fx"><p class="skel">Loading rates…</p></div>
         <p class="updated" id="fx-updated"></p>
       </div>
     </div>
@@ -709,48 +810,126 @@
   </div>
 </section>
 
-<!-- ============ WHY NOW ============ -->
+<!-- ================= WHY NOW ================= -->
 <section id="market">
   <div class="wrap">
     <div class="sec-head rev">
-      <span class="mono">Why now</span>
-      <h2>Three conditions making this a 2026 decision, not a 2028 one.</h2>
+      <span class="mono">Why now · reviewed 5 November 2026</span>
+      <h2>Three conditions making this a decision for this quarter.</h2>
     </div>
 
-    <div class="brief rev">
+    <div class="grid-line g3 rev">
       <div class="brief-item">
         <span class="mono">Trade</span>
-        <span class="brief-fig">10–12.5%</span>
-        <h4>Tariffs turned CUSMA compliance into a dollar figure</h4>
-        <p>New U.S. Section 301 forced-labour tariffs took effect July 24, 2026 across 60 economies — but goods qualifying under CUSMA are exempt. For Canadian exporters, origin verification stopped being paperwork and became a cost swing on every shipment.</p>
+        <span class="brief-fig r">50%</span>
+        <span class="brief-delta">Section 338 · on ~US$20B of Canadian goods</span>
+        <h4>Origin compliance no longer guarantees anything</h4>
+        <p>The U.S. declined to renew CUSMA on July 1, 2026, triggering annual reviews, and the Section 338 tariffs in force since August 22 apply whether or not a good qualifies under the agreement. Section 232 duties on autos, steel and aluminum remain. Knowing your classification and origin position per SKU now changes landed cost directly — and has to be re-run every review cycle.</p>
       </div>
       <div class="brief-item">
         <span class="mono">Freight</span>
-        <span class="brief-fig up">$4,297</span>
-        <h4>Container rates are elevated and choppy</h4>
-        <p>Drewry's World Container Index hit a 22-month high of $4,639 per FEU on July 9, 2026, cooled for three weeks, then ticked back up in early August amid renewed tension near the Strait of Hormuz. Volatility like this is what visibility and routing work is built for.</p>
+        <span class="brief-fig a">$4,429</span>
+        <span class="brief-delta">Per FEU · −3% w/w · week ending 29 Oct 2026</span>
+        <h4>Rates are high, volatile and about to be tested</h4>
+        <p>Drewry's World Container Index sits near $4,429 per 40ft container, with Shanghai–Los Angeles at $7,514 and Shanghai–New York at $9,631. The U.S. National Retail Federation forecasts an 11% month-on-month drop in November ocean imports. Swings this size are exactly what routing and visibility work is built to absorb.</p>
       </div>
       <div class="brief-item">
         <span class="mono">Capital</span>
-        <span class="brief-fig">2.25%</span>
-        <h4>Rates have stopped moving</h4>
-        <p>The Bank of Canada has held its policy rate at 2.25% for six consecutive decisions as of July 15, 2026. Planning assumptions are stable enough to commit to a multi-quarter operational program again.</p>
+        <span class="brief-fig">2.50%</span>
+        <span class="brief-delta">Raised 28 Oct 2026 · next decision 9 Dec</span>
+        <h4>Borrowing just got more expensive</h4>
+        <p>The Bank of Canada raised its policy rate to 2.50% on October 28, after holding at 2.25% since October 2025. Capital-heavy fixes — new systems, new warehouse automation — got costlier to finance. Operational efficiency work that pays back inside a year did not.</p>
       </div>
     </div>
 
     <p class="source-note">
-      Compiled from Bank of Canada announcements, Drewry World Container Index reporting, USTR and CBP
-      trade notices, and ABI Research and Gartner supply chain AI surveys, current as of August 12, 2026.
-      Trade and rate conditions are moving quickly — verify current figures before acting on them.
+      Figures from Bank of Canada rate announcements, Drewry World Container Index reporting via Container
+      News and Freshplaza, USTR and White House trade notices, the USMCA joint-review record, and Gartner
+      supply chain AI survey coverage. Current as of November 5, 2026. Trade and freight conditions are
+      moving quickly this quarter — verify before quoting any figure to a client.
     </p>
   </div>
 </section>
 
-<!-- ============ CONTACT ============ -->
+<!-- ================= PRINCIPLES ================= -->
+<section id="principles">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <span class="mono">How we work</span>
+      <h2>Four commitments we'd rather lose work than break.</h2>
+    </div>
+
+    <div class="prin rev">
+      <div class="prin-item">
+        <span class="mono">01</span>
+        <h4>Vendor-neutral, and paid only by you</h4>
+        <p>We take no referral fees or commissions from software vendors. If the right answer is a tool we didn't build, we'll name it — and if the right answer is to do nothing this year, we'll say that too.</p>
+      </div>
+      <div class="prin-item">
+        <span class="mono">02</span>
+        <h4>Fixed price before work starts</h4>
+        <p>Scope, fee and deliverables agreed in writing before the first interview. No hourly creep, and no invoice that surprises you at the end of a phase.</p>
+      </div>
+      <div class="prin-item">
+        <span class="mono">03</span>
+        <h4>Read-only until you say otherwise</h4>
+        <p>We connect to your systems without write access during discovery and piloting. AI recommendations run in shadow mode against your team's real decisions until the accuracy earns your trust.</p>
+      </div>
+      <div class="prin-item">
+        <span class="mono">04</span>
+        <h4>You keep everything</h4>
+        <p>Models, documentation, integration code and the roadmap are yours, with IP assigned in the contract. The goal is that your team can run it without us — including if you'd rather not keep us.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <span class="mono">Common questions</span>
+      <h2>The things operators ask on the first call.</h2>
+    </div>
+
+    <div class="faq rev">
+      <details>
+        <summary>Do we have to replace our ERP or WMS?</summary>
+        <div class="faq-body">No. The integration work sits on top of what you already run — read-only connections to your ERP, TMS or WMS, with the AI layer making recommendations against that data. Replacing a core system is a multi-year project with its own risks; if that genuinely is what you need, we'll tell you, but it isn't what we sell.</div>
+      </details>
+      <details>
+        <summary>Our data is a mess. Is it too early for this?</summary>
+        <div class="faq-body">That's the most common starting condition, and it's precisely what the audit measures. Rather than guessing, we score data quality and integration readiness against benchmarks and tell you which opportunities your data can support today and which need cleanup first. Plenty of mid-market operators turn out to have AI-ready data in at least one area without knowing it.</div>
+      </details>
+      <details>
+        <summary>How do you handle our operational data and security?</summary>
+        <div class="faq-body">Discovery and piloting run on read-only access, scoped to the systems in the engagement. Data handling, retention and confidentiality terms are set in the MSA before any connection is made, and we work within your security review process rather than around it. If your IT team needs a specific control in place first, that goes in the scope.</div>
+      </details>
+      <details>
+        <summary>What size company is too small?</summary>
+        <div class="faq-body">Below roughly $2M in revenue, the economics usually don't work — the payback on even a fixed-price audit takes too long against the spend you're trying to optimize. We'll say so on the first call rather than selling you an engagement that won't return. Above that, the question is complexity, not headcount.</div>
+      </details>
+      <details>
+        <summary>Can we stop after the audit?</summary>
+        <div class="faq-body">Yes, and some clients do. The audit is a standalone deliverable: a scorecard, a ranked opportunity list and a 12-month roadmap with budget ranges. It's written so you can take it to another firm, to an internal team, or to your board. Nothing in it commits you to the next engagement.</div>
+      </details>
+      <details>
+        <summary>How quickly do engagements start?</summary>
+        <div class="faq-body">An audit can usually start within a week or two of a signed scope. Integration and platform work depends on system access and your team's availability — realistically three to four weeks from signature to kickoff. We hold a small number of concurrent engagements deliberately, so lead time varies; we'll give you a real date, not an optimistic one.</div>
+      </details>
+      <details>
+        <summary>What do the prices on this page actually cover?</summary>
+        <div class="faq-body">They're typical starting points for a mid-market engagement, not quotes. The audit is genuinely fixed at the stated fee for a standard scope. Integration and platform figures move with the number of systems, sites and workflows involved, which is what scoping establishes. You'll have a firm number before anything starts.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
 <section id="contact">
   <div class="wrap contact">
     <div class="rev">
-      <span class="mono" style="display:block;margin-bottom:16px">Get started</span>
+      <span class="mono" style="display:block;margin-bottom:18px">Get started</span>
       <h2>Start with a conversation, not a proposal.</h2>
       <p class="contact-p">
         Tell us where planning breaks down today. If an audit is the right next step we'll say so, and
@@ -761,21 +940,22 @@
         <div><span>Based in</span><span>Ontario, Canada</span></div>
         <div><span>Serving</span><span>Canada, nationally</span></div>
         <div><span>First response</span><span>Within one business day</span></div>
+        <div><span>Call length</span><span>30 minutes, no deck</span></div>
       </div>
     </div>
 
     <form id="contact-form" class="rev">
       <div class="field">
         <label for="f-name">Your name</label>
-        <input type="text" id="f-name" required />
+        <input type="text" id="f-name" required autocomplete="name" />
       </div>
       <div class="field">
         <label for="f-company">Company</label>
-        <input type="text" id="f-company" required />
+        <input type="text" id="f-company" required autocomplete="organization" />
       </div>
       <div class="field">
         <label for="f-email">Work email</label>
-        <input type="email" id="f-email" required />
+        <input type="email" id="f-email" required autocomplete="email" />
       </div>
       <div class="field">
         <label for="f-industry">Industry</label>
@@ -785,7 +965,7 @@
         <label for="f-msg">What's breaking down today?</label>
         <textarea id="f-msg" placeholder="e.g. Our planners rebuild the forecast in Excel every week and we still miss delivery windows."></textarea>
       </div>
-      <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center">Send enquiry <span class="arw">→</span></button>
+      <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; margin-top:4px">Send enquiry <span class="arw">→</span></button>
       <p class="calc-note" id="form-note">Opens in your email client, addressed to info@emirg-group.com.</p>
     </form>
   </div>
@@ -793,14 +973,14 @@
 
 <footer>
   <div class="wrap foot">
-    <span class="logo">EMIRG<span>.</span>GROUP</span>
+    <span class="logo">EMIRG<i>.</i>GROUP</span>
     <p>AI integration and supply chain innovation · Ontario, Canada</p>
-    <p>&copy; <span id="year"></span> EMIRG Group</p>
+    <p><a href="mailto:info@emirg-group.com">info@emirg-group.com</a> · &copy; <span id="year"></span></p>
   </div>
 </footer>
 
 <script>
-/* ---------------- industry use cases ---------------- */
+/* ================= industry use cases ================= */
 const INDUSTRIES = ['3PL / Freight Forwarding','Manufacturing','Automotive Supply Chain','Cold Chain','Retail / E-commerce','Food & Beverage','Healthcare Logistics','Customs / Trade Compliance'];
 
 const USE_CASES = {
@@ -845,8 +1025,9 @@ function renderIndustries() {
     const b = document.createElement('button');
     b.className = 'ind-chip' + (name === activeIndustry ? ' on' : '');
     b.textContent = name;
+    b.type = 'button';
     b.setAttribute('role', 'tab');
-    b.setAttribute('aria-selected', name === activeIndustry);
+    b.setAttribute('aria-selected', name === activeIndustry ? 'true' : 'false');
     b.addEventListener('click', () => { activeIndustry = name; renderIndustries(); renderUseCases(); });
     wrap.appendChild(b);
   });
@@ -859,23 +1040,25 @@ function renderIndustries() {
 function renderUseCases() {
   ['audit','integration','visibility'].forEach(key => {
     const el = document.querySelector('[data-usecase="' + key + '"]');
-    if (el) el.textContent = USE_CASES[key][activeIndustry] || '';
+    if (!el) return;
+    el.style.opacity = '0';
+    setTimeout(() => { el.textContent = USE_CASES[key][activeIndustry] || ''; el.style.opacity = '1'; }, 140);
   });
 }
 
-/* ---------------- payback calculator ---------------- */
+/* ================= payback calculator ================= */
 const SERVICE_MODEL = {
-  audit:       { label: 'AI Readiness Audit', base: 15000, eff: 5,
-                 note: 'The audit itself doesn\'t generate the savings — it identifies and sizes them. The figure above reflects the quick wins a typical audit surfaces in the first year.' },
-  integration: { label: 'AI Integration Consulting', base: 75000, eff: 12,
-                 note: 'Based on automating one to two high-volume planning decisions. Savings usually start partway through the pilot rather than on day one.' },
-  visibility:  { label: 'Supply Chain Visibility Platform', base: 90000, eff: 8,
+  audit:       { base: 15000, eff: 5,
+                 note: 'The audit doesn\'t generate the savings — it identifies and sizes them. The figure reflects quick wins a typical audit surfaces in the first year.' },
+  integration: { base: 75000, eff: 12,
+                 note: 'Based on automating one to two high-volume planning decisions, in line with the ~12.7% average logistics cost reduction McKinsey reports for AI adopters. Savings usually begin partway through the pilot.' },
+  visibility:  { base: 90000, eff: 8,
                  note: 'Savings here come from avoided expedites, fewer SLA penalties and less manual chasing. Customer retention gains are real but not counted above.' },
-  forecast:    { label: 'Demand Forecasting AI', base: 80000, eff: 15,
-                 note: 'Assumes savings split between reduced stockouts and lower carrying cost on excess inventory.' },
-  route:       { label: 'Route Optimization', base: 70000, eff: 12,
+  forecast:    { base: 80000, eff: 15,
+                 note: 'Assumes savings split between reduced stockouts and lower carrying cost on excess inventory; published forecast-error reductions range from 20% to 50%.' },
+  route:       { base: 70000, eff: 12,
                  note: 'Assumes savings across fuel, driver hours and missed delivery windows on your current network.' },
-  warehouse:   { label: 'Warehouse Automation Advisory', base: 40000, eff: 18,
+  warehouse:   { base: 40000, eff: 18,
                  note: 'Reflects the payback on the automation investments the advisory ranks — not the advisory fee alone.' }
 };
 
@@ -883,7 +1066,7 @@ const money = n => '$' + Math.round(n).toLocaleString('en-CA');
 
 function updateCalc() {
   const key = document.getElementById('calc-service').value;
-  const spend = Number(document.getElementById('calc-spend').value) || 0;
+  const spend = Math.max(0, Number(document.getElementById('calc-spend').value) || 0);
   const sizeMult = Number(document.getElementById('calc-size').value);
   const m = SERVICE_MODEL[key];
 
@@ -896,13 +1079,16 @@ function updateCalc() {
   document.getElementById('r-invest').textContent = money(invest);
   document.getElementById('r-payback').textContent =
     savings <= 0 ? '—' : (months < 1 ? 'Under 1 month' : (months > 60 ? 'Over 5 years' : months.toFixed(1) + ' months'));
-  document.getElementById('r-net').textContent = net3 >= 0 ? money(net3) : '−' + money(Math.abs(net3));
-  document.getElementById('r-net').classList.toggle('pos', net3 >= 0);
+
+  const netEl = document.getElementById('r-net');
+  netEl.textContent = net3 >= 0 ? money(net3) : '−' + money(Math.abs(net3));
+  netEl.classList.toggle('pos', net3 >= 0);
+
   document.getElementById('r-note').textContent =
     m.note + ' Assumes a ' + m.eff + '% efficiency gain on the spend entered. Illustrative only — real scoping happens on a call.';
 }
 
-/* ---------------- live: ports ---------------- */
+/* ================= live: ports ================= */
 const PORTS = [
   { name: 'Vancouver',   lat: 49.29, lon: -123.11 },
   { name: 'Montreal',    lat: 45.55, lon: -73.54 },
@@ -921,6 +1107,8 @@ function riskLevel(code, wind) {
   return ['Normal', 'low'];
 }
 
+let portState = null;
+
 async function loadPorts() {
   const el = document.getElementById('ports');
   try {
@@ -930,20 +1118,28 @@ async function loadPorts() {
       const d = await r.json();
       return { p, cw: d.current_weather };
     }));
+
     el.innerHTML = results.map(({ p, cw }) => {
       const [label, cls] = riskLevel(cw.weathercode, cw.windspeed);
       return '<div class="port-row"><div><div class="port-name">' + p.name + '</div>' +
              '<div class="port-cond">' + (WX[cw.weathercode] || 'Conditions') + ' · ' + Math.round(cw.temperature) + '°C · ' + Math.round(cw.windspeed) + ' km/h</div></div>' +
              '<span class="risk ' + cls + '">' + label + '</span></div>';
     }).join('');
+
     document.getElementById('ports-updated').textContent =
       'Updated ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+    const elevated = results.filter(({ cw }) => riskLevel(cw.weathercode, cw.windspeed)[1] !== 'low').length;
+    portState = { total: results.length, elevated };
+    renderTicker();
   } catch (e) {
-    el.innerHTML = '<p style="font-size:14px;color:var(--text-faint)">Port conditions are unavailable right now. Refresh the page to try again.</p>';
+    el.innerHTML = '<p class="skel">Port conditions are unavailable right now. Refresh the page to try again.</p>';
   }
 }
 
-/* ---------------- live: fx ---------------- */
+/* ================= live: fx ================= */
+let fxState = null;
+
 async function loadFX() {
   const el = document.getElementById('fx');
   try {
@@ -954,49 +1150,105 @@ async function loadFX() {
       '<div class="fx-row"><span class="fx-pair">CAD → ' + k + '</span><span class="fx-val">' + v.toFixed(4) + '</span></div>'
     ).join('');
     document.getElementById('fx-updated').textContent = 'ECB reference rates, ' + (d.date || 'today');
+    fxState = { usd: d.rates.USD, eur: d.rates.EUR, date: d.date };
+    renderTicker();
   } catch (e) {
-    el.innerHTML = '<p style="font-size:14px;color:var(--text-faint)">Exchange rates are unavailable right now. Refresh the page to try again.</p>';
+    el.innerHTML = '<p class="skel">Exchange rates are unavailable right now. Refresh the page to try again.</p>';
   }
 }
 
-/* ---------------- contact form ---------------- */
+/* ================= hero ticker ================= */
+function renderTicker() {
+  const items = [];
+  if (fxState) {
+    items.push({ k: 'CAD / USD', v: fxState.usd.toFixed(4), c: '' });
+    items.push({ k: 'CAD / EUR', v: fxState.eur.toFixed(4), c: '' });
+  }
+  if (portState) {
+    const cls = portState.elevated === 0 ? 'g' : (portState.elevated > 2 ? 'r' : 'a');
+    items.push({ k: 'Ports at elevated risk', v: portState.elevated + ' of ' + portState.total, c: cls });
+  }
+  items.push({ k: 'BoC policy rate', v: '2.50%', c: '' });
+  items.push({ k: 'Drewry WCI / FEU', v: '$4,429', c: 'a' });
+
+  if (!items.length) return;
+  document.getElementById('ticker').innerHTML = items.map(i =>
+    '<div class="ti"><span class="ti-k">' + i.k + '</span><span class="ti-v ' + i.c + '">' + i.v + '</span></div>'
+  ).join('');
+}
+
+/* ================= contact form ================= */
 document.getElementById('contact-form').addEventListener('submit', e => {
   e.preventDefault();
-  const name = document.getElementById('f-name').value.trim();
-  const company = document.getElementById('f-company').value.trim();
-  const email = document.getElementById('f-email').value.trim();
-  const industry = document.getElementById('f-industry').value;
-  const msg = document.getElementById('f-msg').value.trim();
+  const v = id => document.getElementById(id).value.trim();
   const body = encodeURIComponent(
-    'Name: ' + name + '\nCompany: ' + company + '\nEmail: ' + email + '\nIndustry: ' + industry + '\n\n' + msg
+    'Name: ' + v('f-name') + '\nCompany: ' + v('f-company') + '\nEmail: ' + v('f-email') +
+    '\nIndustry: ' + document.getElementById('f-industry').value + '\n\n' + v('f-msg')
   );
   window.location.href = 'mailto:info@emirg-group.com?subject=' +
-    encodeURIComponent('Enquiry from ' + company) + '&body=' + body;
+    encodeURIComponent('Enquiry from ' + v('f-company')) + '&body=' + body;
   document.getElementById('form-note').textContent = 'Your email client should now be open with the message ready to send.';
 });
 
-/* ---------------- nav + reveal ---------------- */
+/* ================= nav ================= */
 const toggle = document.getElementById('navtoggle');
 const links = document.getElementById('navlinks');
 toggle.addEventListener('click', () => {
   const open = links.classList.toggle('open');
-  toggle.setAttribute('aria-expanded', open);
+  toggle.setAttribute('aria-expanded', String(open));
   toggle.textContent = open ? '✕' : '☰';
 });
 links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-  links.classList.remove('open'); toggle.textContent = '☰'; toggle.setAttribute('aria-expanded', 'false');
+  links.classList.remove('open');
+  toggle.textContent = '☰';
+  toggle.setAttribute('aria-expanded', 'false');
 }));
+
+/* ================= scroll progress ================= */
+const bar = document.getElementById('progress');
+let ticking = false;
+window.addEventListener('scroll', () => {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+    ticking = false;
+  });
+}, { passive: true });
+
+/* ================= reveal + counters ================= */
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function countUp(el) {
+  const target = Number(el.dataset.count);
+  if (!target || reduceMotion) return;
+  const prefix = el.dataset.prefix || '';
+  const suffix = el.dataset.suffix || '';
+  const dur = 1100;
+  const start = performance.now();
+  const fmt = n => prefix + Math.round(n).toLocaleString('en-CA') + suffix;
+  function frame(now) {
+    const p = Math.min((now - start) / dur, 1);
+    el.textContent = fmt(target * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
 
 const io = new IntersectionObserver(entries => {
   entries.forEach(en => {
     if (!en.isIntersecting) return;
     en.target.classList.add('in');
-    en.target.querySelectorAll('.gap-fill').forEach(f => { f.style.width = f.dataset.w + '%'; });
+    en.target.querySelectorAll('.gap-fill, .tl-bar').forEach(f => { f.style.width = (f.dataset.w || 100) + '%'; });
+    en.target.querySelectorAll('[data-count]').forEach(countUp);
     io.unobserve(en.target);
   });
 }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
 document.querySelectorAll('.rev').forEach(el => io.observe(el));
 
+/* ================= init ================= */
 document.getElementById('year').textContent = new Date().getFullYear();
 ['calc-service','calc-spend','calc-size'].forEach(id =>
   document.getElementById(id).addEventListener('input', updateCalc));
@@ -1004,6 +1256,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
 renderIndustries();
 renderUseCases();
 updateCalc();
+renderTicker();
 loadPorts();
 loadFX();
 </script>
