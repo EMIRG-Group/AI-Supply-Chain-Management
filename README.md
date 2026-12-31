@@ -2,1263 +2,675 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>EMIRG Group — AI &amp; supply chain consulting for Canadian operators</title>
-<meta name="description" content="EMIRG Group helps Canadian manufacturers, 3PLs and distributors put AI to work in the systems they already run. Fixed-price readiness audits, no-rip-and-replace integration, and live supply chain visibility." />
-<meta property="og:title" content="EMIRG Group — AI &amp; supply chain consulting" />
-<meta property="og:description" content="Fixed-price AI readiness audits, integration into your existing ERP/TMS/WMS, and a live supply chain visibility platform. Built for Canadian mid-market operators." />
-<meta property="og:type" content="website" />
+<title>EMIRG Group</title>
+<meta name="claude:search" content="Marketing site for EMIRG Group, an AI and supply chain consultancy in Ontario serving Canadian mid-market manufacturers, 3PLs and distributors. Visitors read about three engagements — a fixed-price AI readiness audit, AI integration into existing ERP and TMS systems, and a live supply chain visibility platform — switch an industry selector to see examples for their own sector, and estimate payback with a small calculator. Dark, minimal, document-like layout with large figures and hairline rules." />
+<meta name="description" content="EMIRG Group helps Canadian manufacturers, 3PLs and distributors put AI to work in the systems they already run. Fixed-price readiness audits, integration without rip-and-replace, and live supply chain visibility." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;450;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --black:      #060709;
-    --panel:      #0C0E11;
-    --panel-2:    #111418;
-    --panel-3:    #161A1F;
-    --line:       rgba(255,255,255,0.08);
-    --line-2:     rgba(255,255,255,0.15);
-    --line-3:     rgba(255,255,255,0.26);
-    --white:      #FFFFFF;
-    --text:       #CBD2DA;
-    --text-dim:   #828C99;
-    --text-faint: #58616C;
-    --blue:       #0077FF;
-    --blue-lit:   #7FB2FF;
-    --green:      #00C896;
-    --amber:      #F5A524;
-    --red:        #FF6B6B;
-    --maxw: 1200px;
-    --gut: 36px;
+  /* Layout: one narrow document column on black; hairlines and vertical rhythm instead of cards. */
+  :root{
+    --ink:#08090B; --raise:#0E1013; --line:rgba(255,255,255,.075); --line-2:rgba(255,255,255,.16);
+    --paper:#F7F8F8; --mute:#99A2AC; --faint:#5C656F;
+    --accent:#5B8DEF; --accent-deep:#2E62C4; --good:#6FBF9B;
+    --display:'Instrument Sans',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+    --col:1080px; --gut:32px; color-scheme:dark;
   }
-
-  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
-  }
-
-  body {
-    background: var(--black);
-    color: var(--text);
-    font-family: 'IBM Plex Sans', system-ui, sans-serif;
-    font-size: 16px; line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
-    font-synthesis: none;
-    overflow-x: hidden;
-  }
-
-  h1, h2, h3, h4 {
-    font-family: 'Archivo', system-ui, sans-serif;
-    color: var(--white); font-weight: 700;
-    letter-spacing: -0.03em; line-height: 1.05;
-    text-wrap: balance;
-  }
-  a { color: inherit; text-decoration: none; }
-  ::selection { background: var(--blue); color: #fff; }
-  :focus-visible { outline: 2px solid var(--blue-lit); outline-offset: 3px; }
-
-  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gut); }
-  .mono {
-    font-family: 'IBM Plex Mono', ui-monospace, monospace;
-    font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
-    color: var(--text-faint); font-weight: 500;
-  }
-
-  /* ---------- scroll progress ---------- */
-  #progress {
-    position: fixed; top: 0; left: 0; height: 2px; width: 0%;
-    background: linear-gradient(90deg, var(--blue), var(--blue-lit));
-    z-index: 100; transition: width 0.08s linear;
-  }
-
-  /* ---------- nav ---------- */
-  header {
-    position: sticky; top: 0; z-index: 60;
-    background: rgba(6,7,9,0.9);
-    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--line);
-  }
-  .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
-  .logo {
-    font-family: 'Archivo', sans-serif; font-weight: 900; font-size: 15px;
-    letter-spacing: 0.18em; color: var(--white);
-  }
-  .logo i { font-style: normal; color: var(--blue); }
-  .nav-links { display: flex; align-items: center; gap: 32px; }
-  .nav-links a { font-size: 13.5px; color: var(--text-dim); font-weight: 450; transition: color 0.15s ease; }
-  .nav-links a:hover { color: var(--white); }
-  .nav-cta {
-    border: 1px solid var(--line-2); padding: 9px 18px; border-radius: 2px;
-    font-size: 13px; color: var(--white) !important; font-weight: 500;
-    transition: background 0.18s ease, border-color 0.18s ease;
-  }
-  .nav-cta:hover { background: var(--blue); border-color: var(--blue); }
-  .nav-toggle { display: none; background: none; border: 0; color: var(--white); font-size: 21px; cursor: pointer; line-height: 1; padding: 6px; }
-
-  /* ---------- buttons ---------- */
-  .btn {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 14px 26px; border-radius: 2px; font-size: 14px; font-weight: 500;
-    border: 1px solid var(--line-2); color: var(--white); background: transparent;
-    transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
-    cursor: pointer; font-family: inherit;
-  }
-  .btn:hover { background: rgba(255,255,255,0.055); border-color: var(--line-3); transform: translateY(-1px); }
-  .btn-primary { background: var(--blue); border-color: var(--blue); }
-  .btn-primary:hover { background: #1b87ff; border-color: #1b87ff; }
-  .arw { transition: transform 0.18s ease; }
-  .btn:hover .arw { transform: translateX(4px); }
-
-  /* ---------- hero ---------- */
-  .hero { padding: 112px 0 84px; position: relative; overflow: hidden; }
-  .hero::before {
-    content: ''; position: absolute; inset: 0;
-    background:
-      linear-gradient(to right, var(--line) 1px, transparent 1px) 0 0 / 120px 100%,
-      linear-gradient(to bottom, var(--line) 1px, transparent 1px) 0 0 / 100% 120px,
-      radial-gradient(ellipse 760px 420px at 76% 2%, rgba(0,119,255,0.16), transparent 68%);
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 92%);
-    mask-image: linear-gradient(to bottom, #000 0%, transparent 92%);
-    opacity: 0.8; pointer-events: none;
-  }
-  .hero .wrap { position: relative; z-index: 1; }
-  .hero-eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; flex-wrap: wrap; }
-  .pulse-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); flex-shrink: 0; }
-  h1 { font-size: clamp(42px, 6.6vw, 82px); font-weight: 800; max-width: 16ch; margin-bottom: 28px; }
-  h1 em { font-style: normal; color: var(--blue-lit); }
-  .hero-sub { font-size: clamp(16px, 1.55vw, 19px); max-width: 58ch; color: var(--text); line-height: 1.62; }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 38px; }
-
-  /* ---------- ticker ---------- */
-  .ticker {
-    margin-top: 54px; border: 1px solid var(--line); background: var(--panel);
-    display: grid; grid-template-columns: auto 1fr; align-items: stretch;
-  }
-  .ticker-tag {
-    display: flex; align-items: center; gap: 9px; padding: 0 20px;
-    border-right: 1px solid var(--line); white-space: nowrap;
-  }
-  .ticker-items { display: flex; overflow-x: auto; scrollbar-width: none; }
-  .ticker-items::-webkit-scrollbar { display: none; }
-  .ti {
-    padding: 15px 24px; border-right: 1px solid var(--line); white-space: nowrap;
-    display: flex; align-items: baseline; gap: 10px; flex-shrink: 0;
-  }
-  .ti:last-child { border-right: 0; }
-  .ti-k { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: var(--text-faint); text-transform: uppercase; }
-  .ti-v { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15px; color: var(--white); letter-spacing: -0.015em; }
-  .ti-v.g { color: var(--green); } .ti-v.a { color: var(--amber); } .ti-v.r { color: var(--red); }
-
-  /* ---------- gap panel ---------- */
-  .gap-panel { margin-top: 20px; border: 1px solid var(--line); background: var(--panel); padding: 36px var(--gut) 32px; }
-  .gap-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
-  .gap-row { margin-bottom: 24px; }
-  .gap-label { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; gap: 16px; }
-  .gap-label > span:first-child { font-size: 14px; color: var(--text); }
-  .gap-num { font-family: 'Archivo', sans-serif; font-weight: 800; letter-spacing: -0.035em; font-size: 24px; color: var(--white); }
-  .gap-track { height: 3px; background: rgba(255,255,255,0.07); }
-  .gap-fill { height: 100%; width: 0; transition: width 1.2s cubic-bezier(0.22,1,0.36,1); }
-  .gap-fill.blue { background: var(--blue); }
-  .gap-fill.green { background: var(--green); }
-  .gap-foot { display: flex; align-items: center; gap: 16px; padding-top: 22px; border-top: 1px solid var(--line); flex-wrap: wrap; }
-  .gap-badge {
-    font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em;
-    color: var(--blue-lit); border: 1px solid rgba(0,119,255,0.42); padding: 5px 11px;
-    text-transform: uppercase; white-space: nowrap;
-  }
-  .gap-foot p { font-size: 14px; color: var(--text-dim); flex: 1; min-width: 280px; }
-
-  /* ---------- sections ---------- */
-  section { padding: 104px 0; border-top: 1px solid var(--line); }
-  .sec-head { margin-bottom: 56px; max-width: 760px; }
-  .sec-head .mono { display: block; margin-bottom: 18px; }
-  h2 { font-size: clamp(29px, 3.8vw, 44px); max-width: 19ch; }
-  .sec-head p { margin-top: 20px; font-size: 16.5px; color: var(--text-dim); }
-
-  .grid-line { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
-  .g3 { grid-template-columns: repeat(3, 1fr); }
-  .g4 { grid-template-columns: repeat(4, 1fr); }
-  .cell { background: var(--black); padding: 32px 30px; }
-
-  .stat {
-    font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 38px; color: var(--white);
-    letter-spacing: -0.04em; display: block; margin-bottom: 8px; line-height: 1;
-  }
-  .cell h3 { font-size: 17px; margin-bottom: 10px; letter-spacing: -0.02em; }
-  .cell p { font-size: 14.5px; color: var(--text-dim); }
-
-  /* ---------- fit list ---------- */
-  .fit { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 20px; }
-  .fit-col { background: var(--panel); padding: 30px 32px; }
-  .fit-col h4 { font-size: 15px; margin-bottom: 18px; letter-spacing: -0.01em; }
-  .fit-col h4 .mk { font-family: 'IBM Plex Mono', monospace; margin-right: 8px; }
-  .fit-col.yes h4 .mk { color: var(--green); }
-  .fit-col.no h4 .mk { color: var(--text-faint); }
-  .fit-col ul { list-style: none; }
-  .fit-col li { font-size: 14.5px; color: var(--text-dim); padding: 11px 0; border-top: 1px solid var(--line); }
-
-  /* ---------- services ---------- */
-  .ind-switch { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-  .ind-chip {
-    font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.06em;
-    padding: 8px 14px; border: 1px solid var(--line); color: var(--text-dim);
-    background: transparent; cursor: pointer; transition: all 0.15s ease;
-  }
-  .ind-chip:hover { border-color: var(--line-3); color: var(--white); }
-  .ind-chip.on { background: var(--white); border-color: var(--white); color: #000; font-weight: 600; }
-  .switch-hint { font-size: 13px; color: var(--text-faint); margin-bottom: 36px; }
-
-  .svc {
-    border: 1px solid var(--line); background: var(--panel); margin-bottom: 20px;
-    transition: border-color 0.2s ease;
-  }
-  .svc:hover { border-color: var(--line-2); }
-  .svc-top { display: grid; grid-template-columns: 1fr 1fr; }
-  .svc-left { padding: 38px var(--gut); border-right: 1px solid var(--line); }
-  .svc-right { padding: 38px var(--gut); background: var(--panel-2); }
-  .svc-meta { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-bottom: 20px; }
-  .tag {
-    font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em;
-    text-transform: uppercase; padding: 5px 10px; border: 1px solid var(--line-2); color: var(--text-dim);
-  }
-  .tag.lit { color: var(--blue-lit); border-color: rgba(0,119,255,0.45); }
-  .tag.pos { color: var(--green); border-color: rgba(0,200,150,0.4); }
-  .svc h3 { font-size: clamp(24px, 2.6vw, 30px); margin-bottom: 16px; }
-  .svc-why { font-size: 15px; color: var(--text); margin-bottom: 26px; }
-  .svc-why strong { color: var(--white); font-weight: 600; }
-  .steps { border-top: 1px solid var(--line); }
-  .step { display: flex; gap: 18px; padding: 15px 0; border-bottom: 1px solid var(--line); }
-  .step:last-child { border-bottom: 0; }
-  .step-n { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--text-faint); padding-top: 4px; flex-shrink: 0; letter-spacing: 0.08em; }
-  .step-b { font-size: 14.5px; color: var(--text-dim); }
-  .step-b b { color: var(--white); font-weight: 600; display: block; font-size: 15px; margin-bottom: 3px; letter-spacing: -0.012em; }
-  .usecase { border-left: 2px solid var(--blue); padding: 6px 0 6px 20px; margin-bottom: 28px; }
-  .usecase .mono { display: block; margin-bottom: 9px; color: var(--blue-lit); }
-  .usecase p { font-size: 15px; color: var(--text); transition: opacity 0.22s ease; }
-  .deliv { list-style: none; margin-top: 14px; }
-  .deliv li { font-size: 14px; color: var(--text-dim); padding: 10px 0 10px 22px; position: relative; border-top: 1px solid var(--line); }
-  .deliv li::before { content: ''; position: absolute; left: 0; top: 19px; width: 7px; height: 1px; background: var(--text-faint); }
-  .svc-foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px var(--gut); border-top: 1px solid var(--line); flex-wrap: wrap; }
-  .price { font-size: 14px; color: var(--text-dim); }
-  .price b { font-family: 'Archivo', sans-serif; color: var(--white); font-weight: 700; font-size: 19px; letter-spacing: -0.025em; }
-
-  /* ---------- engagement timeline ---------- */
-  .tl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-  .tl-step { background: var(--panel); padding: 30px 26px; position: relative; }
-  .tl-step .mono { display: block; margin-bottom: 14px; color: var(--blue-lit); }
-  .tl-step h4 { font-size: 16.5px; margin-bottom: 10px; letter-spacing: -0.02em; }
-  .tl-step p { font-size: 14px; color: var(--text-dim); }
-  .tl-bar { height: 2px; background: var(--blue); width: 0; transition: width 0.9s cubic-bezier(0.22,1,0.36,1); margin-bottom: 20px; }
-
-  /* ---------- calculator ---------- */
-  .calc { display: grid; grid-template-columns: 0.88fr 1.12fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
-  .calc-in { background: var(--panel); padding: 36px var(--gut); }
-  .calc-out { background: var(--panel-2); padding: 36px var(--gut); }
-  .field { margin-bottom: 24px; }
-  .field:last-child { margin-bottom: 0; }
-  .field label { display: block; font-size: 13px; color: var(--text-dim); margin-bottom: 9px; }
-  .field input, .field select, textarea {
-    width: 100%; background: var(--black); border: 1px solid var(--line-2); color: var(--white);
-    padding: 13px 15px; font-family: 'IBM Plex Sans', sans-serif; font-size: 15px;
-    border-radius: 2px; appearance: none; transition: border-color 0.15s ease;
-  }
-  .field select {
-    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath fill='%23828C99' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
-    background-repeat: no-repeat; background-position: right 15px center; padding-right: 36px;
-  }
-  .field input:focus, .field select:focus, textarea:focus { border-color: var(--blue); outline: none; }
-  .calc-line { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 17px 0; border-bottom: 1px solid var(--line); }
-  .calc-line:first-child { padding-top: 0; }
-  .calc-line span { font-size: 14px; color: var(--text-dim); }
-  .calc-line b { font-family: 'Archivo', sans-serif; font-size: 23px; color: var(--white); font-weight: 700; letter-spacing: -0.03em; white-space: nowrap; }
-  .calc-line b.pos { color: var(--green); }
-  .calc-note { font-size: 12.5px; color: var(--text-faint); margin-top: 20px; line-height: 1.6; }
-
-  /* ---------- live signals ---------- */
-  .live-badge { display: inline-flex; align-items: center; gap: 7px; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; color: var(--green); text-transform: uppercase; }
-  .live-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--green); animation: pulse 2.4s infinite; }
-  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.22; } }
-
-  .signal-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
-  .signal-box { background: var(--panel); padding: 30px 32px; }
-  .signal-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 22px; }
-  .signal-head h4 { font-size: 15px; letter-spacing: -0.01em; }
-  .port-row, .fx-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
-  .port-row:last-child, .fx-row:last-child { border-bottom: 0; }
-  .port-name { color: var(--white); font-weight: 500; }
-  .port-cond { color: var(--text-faint); font-size: 12.5px; font-family: 'IBM Plex Mono', monospace; margin-top: 2px; }
-  .risk { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 9px; border: 1px solid currentColor; white-space: nowrap; }
-  .risk.low { color: var(--green); } .risk.mod { color: var(--amber); } .risk.high { color: var(--red); }
-  .fx-pair { font-family: 'IBM Plex Mono', monospace; color: var(--text-dim); font-size: 13px; letter-spacing: 0.04em; }
-  .fx-val { font-family: 'Archivo', sans-serif; font-weight: 600; color: var(--white); font-size: 16px; letter-spacing: -0.015em; }
-  .updated { font-size: 11.5px; color: var(--text-faint); margin-top: 18px; font-family: 'IBM Plex Mono', monospace; }
-  .skel { font-size: 14px; color: var(--text-faint); }
-
-  /* ---------- market ---------- */
-  .brief-item { background: var(--panel); padding: 32px 30px; }
-  .brief-item .mono { display: block; margin-bottom: 16px; }
-  .brief-fig { font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 42px; color: var(--white); letter-spacing: -0.045em; line-height: 1; margin-bottom: 6px; display: block; }
-  .brief-fig.a { color: var(--amber); }
-  .brief-fig.r { color: var(--red); }
-  .brief-delta { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: var(--text-faint); margin-bottom: 16px; display: block; }
-  .brief-item h4 { font-size: 17px; margin-bottom: 12px; letter-spacing: -0.022em; line-height: 1.26; }
-  .brief-item p { font-size: 14.5px; color: var(--text-dim); }
-  .source-note { font-size: 12.5px; color: var(--text-faint); margin-top: 24px; line-height: 1.65; }
-  .source-note a { color: var(--text-dim); text-decoration: underline; text-underline-offset: 2px; }
-  .source-note a:hover { color: var(--blue-lit); }
-
-  /* ---------- principles ---------- */
-  .prin { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-  .prin-item { background: var(--panel); padding: 32px 34px; }
-  .prin-item .mono { display: block; margin-bottom: 14px; color: var(--blue-lit); }
-  .prin-item h4 { font-size: 18px; margin-bottom: 11px; letter-spacing: -0.025em; }
-  .prin-item p { font-size: 14.5px; color: var(--text-dim); }
-
-  /* ---------- faq ---------- */
-  .faq { border: 1px solid var(--line); background: var(--panel); }
-  details { border-bottom: 1px solid var(--line); }
-  details:last-child { border-bottom: 0; }
-  summary {
-    list-style: none; cursor: pointer; padding: 22px var(--gut);
-    display: flex; justify-content: space-between; align-items: center; gap: 20px;
-    font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 16.5px; color: var(--white);
-    letter-spacing: -0.02em; transition: background 0.15s ease;
-  }
-  summary::-webkit-details-marker { display: none; }
-  summary:hover { background: var(--panel-2); }
-  summary::after {
-    content: '+'; font-family: 'IBM Plex Mono', monospace; font-size: 19px;
-    color: var(--text-faint); flex-shrink: 0; transition: transform 0.2s ease, color 0.2s ease;
-  }
-  details[open] summary::after { transform: rotate(45deg); color: var(--blue-lit); }
-  .faq-body { padding: 0 var(--gut) 24px; font-size: 15px; color: var(--text-dim); max-width: 78ch; }
-
-  /* ---------- contact ---------- */
-  .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
-  .contact h2 { margin-bottom: 22px; }
-  .contact-p { font-size: 16.5px; color: var(--text-dim); margin-bottom: 34px; max-width: 44ch; }
-  .contact-meta { border-top: 1px solid var(--line); }
-  .contact-meta div { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; font-size: 14.5px; border-bottom: 1px solid var(--line); }
-  .contact-meta span:first-child { color: var(--text-faint); }
-  .contact-meta a, .contact-meta span:last-child { color: var(--white); text-align: right; }
-  .contact-meta a:hover { color: var(--blue-lit); }
-  form { border: 1px solid var(--line); background: var(--panel); padding: 34px var(--gut); }
-  textarea { resize: vertical; min-height: 108px; }
-
-  /* ---------- footer ---------- */
-  footer { border-top: 1px solid var(--line); padding: 44px 0; }
-  .foot { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
-  .foot p { font-size: 13px; color: var(--text-faint); }
-  .foot a:hover { color: var(--blue-lit); }
-
-  /* ---------- reveal ---------- */
-  .rev { opacity: 0; transform: translateY(16px); transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22,1,0.36,1); }
-  .rev.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .rev { opacity: 1; transform: none; } }
-
-  /* ---------- responsive ---------- */
-  @media (max-width: 1040px) {
-    .g3, .g4, .tl, .prin { grid-template-columns: repeat(2, 1fr); }
-    .svc-top, .calc, .signal-grid, .contact { grid-template-columns: 1fr; }
-    .svc-left { border-right: 0; border-bottom: 1px solid var(--line); }
-    .contact { gap: 44px; }
-  }
-  @media (max-width: 760px) {
-    :root { --gut: 22px; }
-    .nav-links {
-      position: fixed; inset: 72px 0 auto 0; background: var(--black);
-      border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch;
-      gap: 0; padding: 8px 22px 22px; display: none; max-height: calc(100vh - 72px); overflow-y: auto;
-    }
-    .nav-links.open { display: flex; }
-    .nav-links a { padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
-    .nav-cta { border: 1px solid var(--line-2); text-align: center; margin-top: 16px; }
-    .nav-toggle { display: block; }
-    .hero { padding: 68px 0 56px; }
-    section { padding: 72px 0; }
-    .g3, .g4, .tl, .prin, .fit { grid-template-columns: 1fr; }
-    .ticker { grid-template-columns: 1fr; }
-    .ticker-tag { border-right: 0; border-bottom: 1px solid var(--line); padding: 13px 22px; }
-    .calc-line b { font-size: 20px; }
-  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+  body{background:var(--ink);color:var(--mute);font-family:var(--display);font-size:16.5px;line-height:1.62;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
+  h1,h2,h3{color:var(--paper);font-weight:600;letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--accent-deep);color:#fff}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .wrap{max-width:var(--col);margin:0 auto;padding:0 var(--gut)}
+  .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);font-weight:500}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<div id="progress"></div>
-
+<style>
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(8,9,11,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:69px;gap:16px}
+  .mark{font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.2em;color:var(--paper)}
+  .mark b{color:var(--accent);font-weight:700}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:11px 20px;font-family:var(--display);font-size:14px;font-weight:500;color:var(--paper);border:1px solid var(--line-2);background:none;cursor:pointer;border-radius:2px;transition:background .18s,border-color .18s}
+  .btn:hover{background:rgba(255,255,255,.05);border-color:var(--line-2)}
+  .btn.fill{background:var(--accent-deep);border-color:var(--accent-deep)}
+  .btn.fill:hover{background:#3870d6;border-color:#3870d6}
+  .btn .ar{transition:transform .18s}
+  .btn:hover .ar{transform:translateX(3px)}
+  .bar .btn{padding:9px 17px;font-size:13.5px}
+</style>
 <header>
-  <div class="wrap nav">
-    <a href="#top" class="logo">EMIRG<i>.</i>GROUP</a>
-    <nav class="nav-links" id="navlinks">
-      <a href="#fit">Who it's for</a>
-      <a href="#services">Services</a>
-      <a href="#engagement">How it runs</a>
-      <a href="#payback">Payback</a>
-      <a href="#market">Why now</a>
-      <a href="#faq">FAQ</a>
-      <a href="#contact" class="nav-cta">Book a call</a>
-    </nav>
-    <button class="nav-toggle" id="navtoggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  <div class="wrap bar">
+    <a href="#top" class="mark">EMIRG<b>.</b>GROUP</a>
+    <a href="#contact" class="btn">Book a call</a>
   </div>
 </header>
 
-<!-- ================= HERO ================= -->
+<style>
+  /* hero */
+  .hero{padding:104px 0 88px}
+  .eyebrow{display:flex;align-items:center;gap:11px;margin-bottom:34px}
+  .live{width:5px;height:5px;border-radius:50%;background:var(--good);flex:0 0 auto}
+  h1{font-size:clamp(38px,6vw,70px);font-weight:700;letter-spacing:-.04em;max-width:15ch;margin-bottom:26px}
+  h1 em{font-style:normal;color:var(--accent)}
+  .lede{font-size:clamp(16.5px,1.5vw,19px);max-width:56ch;color:var(--mute);line-height:1.6}
+  .acts{display:flex;flex-wrap:wrap;gap:11px;margin-top:36px}
+</style>
 <div class="hero" id="top">
   <div class="wrap">
-    <div class="hero-eyebrow">
-      <span class="pulse-dot"></span>
-      <span class="mono">AI integration &amp; supply chain — Ontario, serving Canada</span>
-    </div>
-
+    <p class="eyebrow"><span class="live"></span><span class="lab">AI integration &amp; supply chain · Ontario, serving Canada</span></p>
     <h1>Most operators have deployed AI. Few have a <em>plan</em>.</h1>
-
-    <p class="hero-sub">
-      EMIRG Group closes that gap for Canadian manufacturers, 3PLs and distributors — the companies
-      too small for SAP or Blue Yonder and too complex for off-the-shelf tools. We start with a
-      two-week audit, embed AI into the systems you already run, and give you a live view of your
-      supply chain. No rip-and-replace. No enterprise price tag.
-    </p>
-
-    <div class="hero-actions">
-      <a href="#contact" class="btn btn-primary">Book a 30-minute call <span class="arw">→</span></a>
+    <p class="lede">We work with Canadian manufacturers, 3PLs and distributors — too small for SAP or Blue Yonder, too complex for off-the-shelf tools. A two-week audit, AI embedded in the systems you already run, and a live view of your supply chain. No rip-and-replace.</p>
+    <div class="acts">
+      <a href="#contact" class="btn fill">Book a 30-minute call <span class="ar">&rarr;</span></a>
       <a href="#services" class="btn">See how we work</a>
-    </div>
-
-    <!-- live ticker -->
-    <div class="ticker rev">
-      <div class="ticker-tag">
-        <span class="live-badge"><span class="live-dot"></span>Signal</span>
-      </div>
-      <div class="ticker-items" id="ticker">
-        <div class="ti"><span class="ti-k">Loading live market data</span></div>
-      </div>
-    </div>
-
-    <!-- signature: the gap -->
-    <div class="gap-panel rev">
-      <div class="gap-head">
-        <span class="mono">The opening — supply chain organizations surveyed</span>
-        <span class="mono">Gartner, 2025–26</span>
-      </div>
-
-      <div class="gap-row">
-        <div class="gap-label">
-          <span>Have deployed generative AI in the supply chain</span>
-          <span class="gap-num">72%</span>
-        </div>
-        <div class="gap-track"><div class="gap-fill blue" data-w="72"></div></div>
-      </div>
-
-      <div class="gap-row">
-        <div class="gap-label">
-          <span>Have a formal, documented AI strategy</span>
-          <span class="gap-num">23%</span>
-        </div>
-        <div class="gap-track"><div class="gap-fill green" data-w="23"></div></div>
-      </div>
-
-      <div class="gap-foot">
-        <span class="gap-badge">49-point gap</span>
-        <p>The tools are already in the building. Governing them, measuring them and scaling the ones that work is the part nobody has staffed — and it's the part we do.</p>
-      </div>
     </div>
   </div>
 </div>
 
-<!-- ================= WHO IT'S FOR ================= -->
-<section id="fit">
+<style>
+  /* the gap — the one bold moment */
+  .gap{border-top:1px solid var(--line);padding:76px 0}
+  .gap-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;max-width:720px}
+  .fig{font-family:var(--display);font-size:clamp(64px,10vw,116px);font-weight:700;letter-spacing:-.055em;line-height:.9;color:var(--paper);font-variant-numeric:tabular-nums}
+  .fig.dim{color:var(--accent)}
+  .fig-rule{height:2px;background:rgba(255,255,255,.1);margin:22px 0 16px;position:relative;overflow:hidden}
+  .fig-rule i{position:absolute;inset:0 auto 0 0;width:0;background:var(--paper);transition:width 1.15s cubic-bezier(.22,1,.36,1)}
+  .fig-rule.b i{background:var(--accent)}
+  .fig-cap{font-size:15px;color:var(--mute);max-width:26ch}
+  .gap-foot{margin-top:46px;display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;max-width:760px;padding-top:26px;border-top:1px solid var(--line)}
+  .gap-foot p{font-size:15px;color:var(--mute);flex:1;min-width:280px}
+  .gap-foot .lab{color:var(--accent);white-space:nowrap}
+</style>
+<section class="gap">
   <div class="wrap">
-    <div class="sec-head rev">
-      <span class="mono">Who we work with</span>
+    <p class="lab" style="margin-bottom:40px">Supply chain organizations surveyed &middot; Gartner</p>
+    <div class="gap-grid rv">
+      <div>
+        <div class="fig">72<span style="font-size:.45em;letter-spacing:-.02em">%</span></div>
+        <div class="fig-rule"><i data-w="72"></i></div>
+        <p class="fig-cap">have deployed generative AI somewhere in the supply chain</p>
+      </div>
+      <div>
+        <div class="fig dim">23<span style="font-size:.45em;letter-spacing:-.02em">%</span></div>
+        <div class="fig-rule b"><i data-w="23"></i></div>
+        <p class="fig-cap">have a formal, documented AI strategy governing it</p>
+      </div>
+    </div>
+    <div class="gap-foot">
+      <span class="lab">49-point gap</span>
+      <p>The tools are already in the building. Governing them, measuring them, and scaling the ones that work is the part nobody has staffed.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* shared section furniture */
+  section{border-top:1px solid var(--line)}
+  .sec{padding-top:84px;padding-bottom:84px}
+  .head{max-width:680px;margin-bottom:52px}
+  .head .lab{display:block;margin-bottom:16px}
+  h2{font-size:clamp(26px,3.3vw,38px);letter-spacing:-.035em;max-width:19ch}
+  .head p{margin-top:17px;font-size:16.5px;color:var(--mute)}
+  /* fit / not fit */
+  .fit{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  .fit h3{font-size:15px;font-weight:600;letter-spacing:-.01em;margin-bottom:6px}
+  .fit ul{list-style:none}
+  .fit li{font-size:15.5px;padding:13px 0;border-top:1px solid var(--line);color:var(--mute)}
+  .fit .no li{color:var(--faint)}
+  .fit .tick{font-family:var(--mono);margin-right:9px;font-size:13px}
+  .fit .yes .tick{color:var(--good)}
+  .fit .no .tick{color:var(--faint)}
+</style>
+<section>
+  <div class="wrap sec">
+    <div class="head rv">
+      <span class="lab">Who we work with</span>
       <h2>Built for the mid-market, not scaled down from enterprise.</h2>
-      <p>
-        Vendor-neutral, senior-delivered, and priced at boutique rates instead of Big Four rates.
-        The person who scopes your engagement is the person who delivers it.
-      </p>
+      <p>Roughly $2M to $50M in revenue, 50 to 1,000 employees. Vendor-neutral, senior-delivered, and priced at boutique rates. The person who scopes your engagement delivers it.</p>
     </div>
-
-    <div class="grid-line g3 rev">
-      <div class="cell">
-        <span class="stat" data-count="50" data-prefix="$" data-suffix="M">$50M</span>
-        <h3>Up to roughly $50M revenue</h3>
-        <p>From about $2M upward — manufacturers, 3PLs, freight forwarders and distributors with real operational complexity and no dedicated AI team.</p>
-      </div>
-      <div class="cell">
-        <span class="stat" data-count="1000" data-suffix="">1,000</span>
-        <h3>Up to about 1,000 employees</h3>
-        <p>Large enough that manual planning is costing you money, small enough that a multi-year platform rollout isn't the answer.</p>
-      </div>
-      <div class="cell">
-        <span class="stat" data-count="8">8</span>
-        <h3>Industries served</h3>
-        <p>3PL and freight, manufacturing, automotive, cold chain, retail and e-commerce, food and beverage, healthcare logistics, and customs.</p>
-      </div>
-    </div>
-
-    <div class="fit rev">
-      <div class="fit-col yes">
-        <h4><span class="mk">✓</span>We're probably a fit if</h4>
+    <div class="fit rv">
+      <div class="yes">
+        <h3>We're probably a fit if</h3>
         <ul>
-          <li>Your planners rebuild the same forecast in Excel every week</li>
-          <li>You find out a shipment is late from the customer, not your system</li>
-          <li>You've bought AI features inside your ERP and nobody uses them</li>
-          <li>Tariff and origin questions now change your landed cost materially</li>
-          <li>You have data, but nobody has checked whether it's usable</li>
+          <li><span class="tick">+</span>Your planners rebuild the same forecast in Excel every week</li>
+          <li><span class="tick">+</span>You hear a shipment is late from the customer, not your system</li>
+          <li><span class="tick">+</span>Your ERP has AI features and nobody uses them</li>
+          <li><span class="tick">+</span>Tariff and origin questions now move your landed cost</li>
+          <li><span class="tick">+</span>You have the data, but nobody has checked whether it's usable</li>
         </ul>
       </div>
-      <div class="fit-col no">
-        <h4><span class="mk">✕</span>We're probably not if</h4>
+      <div class="no">
+        <h3>We're probably not if</h3>
         <ul>
-          <li>You want a chatbot on your website</li>
-          <li>You're looking for the cheapest hourly rate available</li>
-          <li>You need someone to replace your ERP — we work on top of it</li>
-          <li>You want a model built with no access to your operational data</li>
-          <li>You need the decision made this week with no discovery</li>
+          <li><span class="tick">&minus;</span>You want a chatbot on your website</li>
+          <li><span class="tick">&minus;</span>You're shopping for the lowest hourly rate</li>
+          <li><span class="tick">&minus;</span>You need your ERP replaced — we work on top of it</li>
+          <li><span class="tick">&minus;</span>You want a model built without access to operational data</li>
+          <li><span class="tick">&minus;</span>You need the decision made this week, with no discovery</li>
         </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= SERVICES ================= -->
+<style>
+  /* services */
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:11px}
+  .chip{font-family:var(--mono);font-size:11px;letter-spacing:.04em;padding:7px 12px;border:1px solid var(--line);color:var(--faint);background:none;cursor:pointer;transition:color .15s,border-color .15s,background .15s}
+  .chip:hover{color:var(--paper);border-color:var(--line-2)}
+  .chip[aria-selected="true"]{background:var(--paper);border-color:var(--paper);color:#000;font-weight:500}
+  .chip-note{font-size:13.5px;color:var(--faint);margin-bottom:54px}
+  .svc{padding:44px 0;border-top:1px solid var(--line)}
+  .svc:first-of-type{border-top:0;padding-top:0}
+  .svc-top{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+  .svc-n{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.1em}
+  .svc h3{font-size:clamp(23px,2.6vw,31px);letter-spacing:-.035em;flex:1;min-width:260px}
+  .svc-price{font-family:var(--mono);font-size:12.5px;color:var(--faint);letter-spacing:.02em}
+  .svc-why{font-size:16px;color:var(--mute);max-width:64ch;margin-bottom:30px}
+  .svc-why b{color:var(--paper);font-weight:600}
+  .svc-cols{display:grid;grid-template-columns:1.05fr .95fr;gap:48px}
+  .svc-cols .lab{display:block;margin-bottom:16px}
+  .proc dt{font-size:15.5px;color:var(--paper);font-weight:600;letter-spacing:-.012em;margin-top:15px}
+  .proc dt:first-child{margin-top:0}
+  .proc dd{font-size:15px;color:var(--mute);margin-top:1px}
+  .eg{border-left:1px solid var(--accent);padding-left:18px;margin-bottom:30px}
+  .eg p{font-size:15.5px;color:var(--paper);transition:opacity .2s;min-height:3em}
+  .gets{list-style:none}
+  .gets li{font-size:15px;color:var(--mute);padding:10px 0;border-top:1px solid var(--line)}
+  .svc .btn{margin-top:30px}
+</style>
 <section id="services">
-  <div class="wrap">
-    <div class="sec-head rev">
-      <span class="mono">Services</span>
+  <div class="wrap sec">
+    <div class="head rv">
+      <span class="lab">Services</span>
       <h2>Three engagements. Each one earns the next.</h2>
-      <p>Most clients start with the audit and decide from there. Nothing commits you to the next step.</p>
+      <p>Most clients start with the audit and decide from there. Nothing commits you to the step after.</p>
     </div>
 
-    <div class="ind-switch rev" id="indswitch" role="tablist" aria-label="Select your industry"></div>
-    <p class="switch-hint rev">Pick your industry — the examples below change to match.</p>
+    <div class="chips rv" id="chips" role="tablist" aria-label="Choose your industry"></div>
+    <p class="chip-note rv">Pick your industry — the examples below follow it.</p>
 
-    <!-- 01 -->
-    <div class="svc rev">
+    <article class="svc rv">
       <div class="svc-top">
-        <div class="svc-left">
-          <div class="svc-meta">
-            <span class="tag lit">Start here</span>
-            <span class="tag">2 weeks</span>
-            <span class="tag pos">Fixed price</span>
-          </div>
-          <h3>AI Readiness Audit</h3>
-          <p class="svc-why">
-            <strong>Why it exists:</strong> most operators don't need more AI hype — they need to know
-            exactly where AI will pay back fastest in their operation, and what their data can actually
-            support today. The audit answers that in two weeks, before anyone commits serious budget.
-          </p>
-          <div class="steps">
-            <div class="step"><span class="step-n">01</span><div class="step-b"><b>Discover</b>Structured interviews and a systems walkthrough across ops, planning and IT.</div></div>
-            <div class="step"><span class="step-n">02</span><div class="step-b"><b>Assess</b>Data quality, integration readiness and process maturity scored against benchmarks.</div></div>
-            <div class="step"><span class="step-n">03</span><div class="step-b"><b>Prioritize</b>Every opportunity ranked by payback speed against implementation effort.</div></div>
-            <div class="step"><span class="step-n">04</span><div class="step-b"><b>Roadmap</b>Executive readout with a sequenced 12-month plan and budget ranges.</div></div>
-          </div>
+        <span class="svc-n">01</span>
+        <h3>AI Readiness Audit</h3>
+        <span class="svc-price">2 weeks &middot; fixed at $15,000</span>
+      </div>
+      <p class="svc-why"><b>Why it exists:</b> most operators don't need more AI hype. They need to know where AI pays back fastest in their own operation, and what their data can support today. The audit answers that in two weeks, before anyone commits real budget.</p>
+      <div class="svc-cols">
+        <div>
+          <span class="lab">Process</span>
+          <dl class="proc">
+            <dt>Discover</dt><dd>Structured interviews and a systems walkthrough across ops, planning and IT.</dd>
+            <dt>Assess</dt><dd>Data quality, integration readiness and process maturity scored against benchmarks.</dd>
+            <dt>Prioritize</dt><dd>Every opportunity ranked by payback speed against implementation effort.</dd>
+            <dt>Roadmap</dt><dd>Executive readout with a sequenced 12-month plan and budget ranges.</dd>
+          </dl>
         </div>
-        <div class="svc-right">
-          <div class="usecase">
-            <span class="mono">In your industry</span>
-            <p data-usecase="audit"></p>
+        <div>
+          <div class="eg">
+            <span class="lab" style="color:var(--accent)">In your industry</span>
+            <p data-eg="audit"></p>
           </div>
-          <span class="mono">You receive</span>
-          <ul class="deliv">
-            <li>Data quality and systems assessment across key operational areas</li>
+          <span class="lab">You receive</span>
+          <ul class="gets">
+            <li>Data quality and systems assessment</li>
             <li>AI readiness scorecard with benchmarking</li>
-            <li>Prioritized roadmap of quick wins against strategic investments</li>
-            <li>Executive presentation of findings and recommendations</li>
+            <li>Ranked roadmap, quick wins against strategic bets</li>
+            <li>Executive presentation of findings</li>
           </ul>
         </div>
       </div>
-      <div class="svc-foot">
-        <span class="price">Typical engagement <b>$15K</b> CAD, fixed</span>
-        <a href="#contact" class="btn">Scope an audit <span class="arw">→</span></a>
-      </div>
-    </div>
+      <a href="#contact" class="btn">Scope an audit <span class="ar">&rarr;</span></a>
+    </article>
 
-    <!-- 02 -->
-    <div class="svc rev">
+    <article class="svc rv">
       <div class="svc-top">
-        <div class="svc-left">
-          <div class="svc-meta">
-            <span class="tag lit">Core engagement</span>
-            <span class="tag">8–16 weeks</span>
-            <span class="tag pos">No rip-and-replace</span>
-          </div>
-          <h3>AI Integration Consulting</h3>
-          <p class="svc-why">
-            <strong>Why it exists:</strong> ripping out an ERP or WMS to "go AI" is expensive and usually
-            unnecessary. We embed an AI decision layer on top of the systems you already run — so decisions
-            that today need a planner's spreadsheet and gut feel become automated, auditable and faster.
-          </p>
-          <div class="steps">
-            <div class="step"><span class="step-n">01</span><div class="step-b"><b>Connect</b>Read-only integrations to your ERP, TMS and WMS. Nothing gets replaced.</div></div>
-            <div class="step"><span class="step-n">02</span><div class="step-b"><b>Pilot</b>The one or two highest-ROI decisions automated first, run in shadow mode.</div></div>
-            <div class="step"><span class="step-n">03</span><div class="step-b"><b>Prove</b>AI recommendations measured against human decisions until accuracy is trusted.</div></div>
-            <div class="step"><span class="step-n">04</span><div class="step-b"><b>Scale</b>Rollout across sites and workflows, with team training and handover.</div></div>
-          </div>
+        <span class="svc-n">02</span>
+        <h3>AI Integration</h3>
+        <span class="svc-price">8–16 weeks &middot; from $75,000</span>
+      </div>
+      <p class="svc-why"><b>Why it exists:</b> ripping out an ERP or WMS to "go AI" is expensive and usually unnecessary. We embed a decision layer on top of the systems you already run, so the calls that need a planner's spreadsheet and judgement today become automated, auditable and fast.</p>
+      <div class="svc-cols">
+        <div>
+          <span class="lab">Process</span>
+          <dl class="proc">
+            <dt>Connect</dt><dd>Read-only integrations to your ERP, TMS and WMS. Nothing is replaced.</dd>
+            <dt>Pilot</dt><dd>The one or two highest-return decisions automated first, in shadow mode.</dd>
+            <dt>Prove</dt><dd>Recommendations measured against your team's real decisions until accuracy earns trust.</dd>
+            <dt>Scale</dt><dd>Rollout across sites and workflows, with training and handover.</dd>
+          </dl>
         </div>
-        <div class="svc-right">
-          <div class="usecase">
-            <span class="mono">In your industry</span>
-            <p data-usecase="integration"></p>
+        <div>
+          <div class="eg">
+            <span class="lab" style="color:var(--accent)">In your industry</span>
+            <p data-eg="integration"></p>
           </div>
-          <span class="mono">You receive</span>
-          <ul class="deliv">
+          <span class="lab">You receive</span>
+          <ul class="gets">
             <li>Current-state systems and data audit</li>
-            <li>AI opportunity roadmap prioritized by ROI</li>
-            <li>Pilot implementation of one to two highest-impact workflows</li>
-            <li>Integration with your existing stack — no replacement required</li>
-            <li>Team training and change management plan</li>
+            <li>Opportunity roadmap prioritized by return</li>
+            <li>Pilot of one to two high-impact workflows</li>
+            <li>Integration with your existing stack</li>
+            <li>Team training and change plan</li>
           </ul>
         </div>
       </div>
-      <div class="svc-foot">
-        <span class="price">Typical engagement from <b>$75K</b> CAD, phased</span>
-        <a href="#contact" class="btn">Talk through scope <span class="arw">→</span></a>
-      </div>
-    </div>
+      <a href="#contact" class="btn">Talk through scope <span class="ar">&rarr;</span></a>
+    </article>
 
-    <!-- 03 -->
-    <div class="svc rev">
+    <article class="svc rv">
       <div class="svc-top">
-        <div class="svc-left">
-          <div class="svc-meta">
-            <span class="tag lit">Flagship platform</span>
-            <span class="tag">10–14 weeks to live</span>
-            <span class="tag pos">Retainer available</span>
-          </div>
-          <h3>Supply Chain Visibility Platform</h3>
-          <p class="svc-why">
-            <strong>Why it exists:</strong> when a shipment slips, most teams find out from an angry
-            customer — not from their systems. The platform stitches carrier, port and warehouse data into
-            one live view, predicts ETAs before they're missed, and pushes exceptions to the right person
-            while there's still time to act.
-          </p>
-          <div class="steps">
-            <div class="step"><span class="step-n">01</span><div class="step-b"><b>Unify</b>Multi-carrier and multi-tier feeds consolidated into one tracking record per order.</div></div>
-            <div class="step"><span class="step-n">02</span><div class="step-b"><b>Predict</b>ETAs that account for port congestion, weather and carrier history.</div></div>
-            <div class="step"><span class="step-n">03</span><div class="step-b"><b>Alert</b>Exceptions routed by rule — late, off-temp, stuck at customs — before SLAs break.</div></div>
-            <div class="step"><span class="step-n">04</span><div class="step-b"><b>Report</b>Customer-facing dashboards that turn your visibility into a selling point.</div></div>
-          </div>
+        <span class="svc-n">03</span>
+        <h3>Supply Chain Visibility</h3>
+        <span class="svc-price">10–14 weeks to live &middot; from $90,000</span>
+      </div>
+      <p class="svc-why"><b>Why it exists:</b> when a shipment slips, most teams hear it from an angry customer rather than their systems. The platform stitches carrier, port and warehouse data into one live view, predicts ETAs before they're missed, and routes exceptions to the right person while there's still time to act.</p>
+      <div class="svc-cols">
+        <div>
+          <span class="lab">Process</span>
+          <dl class="proc">
+            <dt>Unify</dt><dd>Multi-carrier and multi-tier feeds into one tracking record per order.</dd>
+            <dt>Predict</dt><dd>ETAs that account for port congestion, weather and carrier history.</dd>
+            <dt>Alert</dt><dd>Exceptions routed by rule — late, off-temp, held at customs — before SLAs break.</dd>
+            <dt>Report</dt><dd>Customer-facing dashboards that make your visibility a selling point.</dd>
+          </dl>
         </div>
-        <div class="svc-right">
-          <div class="usecase">
-            <span class="mono">In your industry</span>
-            <p data-usecase="visibility"></p>
+        <div>
+          <div class="eg">
+            <span class="lab" style="color:var(--accent)">In your industry</span>
+            <p data-eg="visibility"></p>
           </div>
-          <span class="mono">You receive</span>
-          <ul class="deliv">
+          <span class="lab">You receive</span>
+          <ul class="gets">
             <li>Multi-carrier and multi-tier data integration</li>
-            <li>Real-time dashboard with exception alerts</li>
-            <li>Predictive ETA modeling</li>
-            <li>Custom reporting for internal stakeholders and customers</li>
+            <li>Live dashboard with exception alerts</li>
+            <li>Predictive ETA modelling</li>
+            <li>Reporting for your team and your customers</li>
           </ul>
         </div>
       </div>
-      <div class="svc-foot">
-        <span class="price">Typical engagement from <b>$90K</b> CAD</span>
-        <a href="#contact" class="btn">Request a walkthrough <span class="arw">→</span></a>
-      </div>
-    </div>
+      <a href="#contact" class="btn">Request a walkthrough <span class="ar">&rarr;</span></a>
+    </article>
 
-    <div class="sec-head rev" style="margin:68px 0 30px">
-      <span class="mono">Add-on modules</span>
-      <h2 style="font-size:clamp(22px,2.4vw,28px)">Delivered inside an integration or platform engagement.</h2>
-    </div>
-    <div class="grid-line g4 rev">
-      <div class="cell"><h3>Demand Forecasting AI</h3><p>SKU-level forecasts that cut stockouts and excess inventory.</p></div>
-      <div class="cell"><h3>Route Optimization</h3><p>Dynamic load and route planning. Fewer kilometres, fewer missed windows.</p></div>
-      <div class="cell"><h3>Warehouse Automation Advisory</h3><p>Vendor-neutral automation ROI ranking for your facilities.</p></div>
-      <div class="cell"><h3>Custom AI Development</h3><p>Purpose-built tools — document AI, custom models, internal apps.</p></div>
-    </div>
+    <p class="chip-note rv" style="margin:44px 0 0;padding-top:26px;border-top:1px solid var(--line)">Demand forecasting, route optimization, warehouse automation advisory and custom development are delivered inside an integration or platform engagement, not sold standalone.</p>
   </div>
 </section>
 
-<!-- ================= ENGAGEMENT ================= -->
+<style>
+  /* how it runs */
+  .run{display:grid;grid-template-columns:repeat(4,1fr);gap:36px}
+  .run div .lab{display:block;color:var(--accent);margin-bottom:13px}
+  .run h3{font-size:16.5px;letter-spacing:-.022em;margin-bottom:9px}
+  .run p{font-size:15px;color:var(--mute)}
+  .run-line{height:1px;background:var(--line);margin-bottom:17px;position:relative;overflow:hidden}
+  .run-line i{position:absolute;inset:0 auto 0 0;width:0;background:var(--accent);transition:width .8s cubic-bezier(.22,1,.36,1)}
+</style>
 <section id="engagement">
-  <div class="wrap">
-    <div class="sec-head rev">
-      <span class="mono">How it runs</span>
-      <h2>What the first month actually looks like.</h2>
-      <p>No long procurement cycle, no discovery phase that bills for three months before you see anything.</p>
+  <div class="wrap sec">
+    <div class="head rv">
+      <span class="lab">How it runs</span>
+      <h2>What the first month looks like.</h2>
+      <p>No long procurement cycle, and no discovery phase that bills for three months before you see anything.</p>
     </div>
-
-    <div class="tl rev">
-      <div class="tl-step">
-        <div class="tl-bar" data-w="100"></div>
-        <span class="mono">Day 0</span>
-        <h4>A 30-minute call</h4>
-        <p>You describe where planning breaks down. We say whether this is work we should do, work you can do yourself, or work for someone else.</p>
-      </div>
-      <div class="tl-step">
-        <div class="tl-bar" data-w="100"></div>
-        <span class="mono">Week 1</span>
-        <h4>Scope and fixed price</h4>
-        <p>A one-page scope with a fixed fee, named deliverables and a decision date. If it's an audit, we can usually start the following week.</p>
-      </div>
-      <div class="tl-step">
-        <div class="tl-bar" data-w="100"></div>
-        <span class="mono">Weeks 2–3</span>
-        <h4>Discovery on site and in the data</h4>
-        <p>Interviews with ops, planning and IT, plus a read-only look at your actual records — not a questionnaire about them.</p>
-      </div>
-      <div class="tl-step">
-        <div class="tl-bar" data-w="100"></div>
-        <span class="mono">Week 4</span>
-        <h4>Readout and ranked roadmap</h4>
-        <p>An executive session with findings, a scored opportunity list and budget ranges. Yours to keep and act on, with or without us.</p>
-      </div>
+    <div class="run rv">
+      <div><div class="run-line"><i data-w="100"></i></div><span class="lab">Day 0</span><h3>A 30-minute call</h3><p>You describe where planning breaks down. We say whether this is our work, your work, or someone else's.</p></div>
+      <div><div class="run-line"><i data-w="100"></i></div><span class="lab">Week 1</span><h3>Scope and fixed price</h3><p>One page: fixed fee, named deliverables, a decision date. An audit can usually start the week after.</p></div>
+      <div><div class="run-line"><i data-w="100"></i></div><span class="lab">Weeks 2–3</span><h3>Discovery</h3><p>Interviews with ops, planning and IT, plus a read-only look at your actual records — not a questionnaire about them.</p></div>
+      <div><div class="run-line"><i data-w="100"></i></div><span class="lab">Week 4</span><h3>Readout</h3><p>Findings, a scored opportunity list and budget ranges. Yours to act on, with us or without us.</p></div>
     </div>
-
-    <p class="source-note">
-      Canadian SMEs can sometimes offset part of a first engagement through federal innovation programs.
-      We'll flag what you might qualify for during scoping — we're not advisors on those programs, but we
-      know which ones come up.
-    </p>
   </div>
 </section>
 
-<!-- ================= PAYBACK ================= -->
+<style>
+  /* calculator */
+  .calc{display:grid;grid-template-columns:.85fr 1.15fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+  .calc > div{background:var(--raise);padding:34px}
+  .fld{margin-bottom:22px}
+  .fld:last-child{margin-bottom:0}
+  .fld label{display:block;font-size:13px;color:var(--faint);margin-bottom:8px}
+  .fld input,.fld select{width:100%;background:var(--ink);border:1px solid var(--line-2);color:var(--paper);padding:12px 14px;font-family:var(--display);font-size:15.5px;border-radius:2px;appearance:none}
+  .fld select{background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath fill='%2399A2AC' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:34px}
+  .fld input:focus,.fld select:focus{border-color:var(--accent);outline:none}
+  .out{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .out:first-child{padding-top:0}
+  .out span{font-size:14.5px;color:var(--faint)}
+  .out b{font-family:var(--display);font-size:24px;color:var(--paper);font-weight:600;letter-spacing:-.035em;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .out b.up{color:var(--good)}
+  .fine{font-size:12.5px;color:var(--faint);line-height:1.6;margin-top:19px}
+</style>
 <section id="payback">
-  <div class="wrap">
-    <div class="sec-head rev">
-      <span class="mono">Estimate the payback</span>
+  <div class="wrap sec">
+    <div class="head rv">
+      <span class="lab">Estimate the payback</span>
       <h2>What would this return in your operation?</h2>
-      <p>
-        Enter what you spend annually in the area you'd want to fix. Efficiency assumptions are anchored to
-        published benchmarks — McKinsey puts average logistics cost reduction for AI adopters near 12.7% and
-        inventory reduction near 20.3%, with forecast error improving 20–50%.
-      </p>
+      <p>Enter what you spend each year in the area you'd want fixed. Efficiency assumptions follow published benchmarks: McKinsey puts average logistics cost reduction for AI adopters near 12.7% and inventory reduction near 20.3%, with forecast error improving 20% to 50%.</p>
     </div>
-
-    <div class="calc rev">
-      <div class="calc-in">
-        <div class="field">
-          <label for="calc-service">Where it hurts most</label>
-          <select id="calc-service">
-            <option value="audit">AI Readiness Audit — find the fastest payback</option>
-            <option value="integration" selected>AI Integration — automate planning decisions</option>
-            <option value="visibility">Visibility Platform — see shipments in real time</option>
-            <option value="forecast">Demand Forecasting — stockouts and excess stock</option>
-            <option value="route">Route Optimization — fuel, hours, missed windows</option>
-            <option value="warehouse">Warehouse Automation Advisory</option>
+    <div class="calc rv">
+      <div>
+        <div class="fld">
+          <label for="c-svc">Where it hurts most</label>
+          <select id="c-svc">
+            <option value="audit">Readiness audit — find the fastest payback</option>
+            <option value="integration" selected>Integration — automate planning decisions</option>
+            <option value="visibility">Visibility — see shipments in real time</option>
+            <option value="forecast">Demand forecasting — stockouts and excess</option>
+            <option value="route">Route optimization — fuel, hours, windows</option>
+            <option value="warehouse">Warehouse automation advisory</option>
           </select>
         </div>
-        <div class="field">
-          <label for="calc-spend">Your annual spend in that area (CAD)</label>
-          <input type="number" id="calc-spend" value="1200000" min="0" step="10000" />
+        <div class="fld">
+          <label for="c-spend">Annual spend in that area (CAD)</label>
+          <input type="number" id="c-spend" value="1200000" min="0" step="10000" />
         </div>
-        <div class="field">
-          <label for="calc-size">Company size</label>
-          <select id="calc-size">
+        <div class="fld">
+          <label for="c-size">Company size</label>
+          <select id="c-size">
             <option value="0.55">Under 100 employees</option>
-            <option value="1" selected>100–1,000 employees</option>
-            <option value="2">1,000+ employees</option>
+            <option value="1" selected>100–500 employees</option>
+            <option value="1.5">500–1,000 employees</option>
           </select>
         </div>
       </div>
-
-      <div class="calc-out">
-        <div class="calc-line"><span>Estimated annual savings</span><b class="pos" id="r-savings">—</b></div>
-        <div class="calc-line"><span>Estimated investment</span><b id="r-invest">—</b></div>
-        <div class="calc-line"><span>Payback period</span><b id="r-payback">—</b></div>
-        <div class="calc-line"><span>Three-year net return</span><b class="pos" id="r-net">—</b></div>
-        <p class="calc-note" id="r-note"></p>
+      <div>
+        <div class="out"><span>Estimated annual savings</span><b class="up" id="r-save">—</b></div>
+        <div class="out"><span>Estimated investment</span><b id="r-inv">—</b></div>
+        <div class="out"><span>Payback period</span><b id="r-pay">—</b></div>
+        <div class="out"><span>Three-year net return</span><b class="up" id="r-net">—</b></div>
+        <p class="fine" id="r-note"></p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= SIGNALS ================= -->
-<section id="signals">
-  <div class="wrap">
-    <div class="sec-head rev">
-      <span class="mono">Signal desk</span>
-      <h2>The kind of visibility we build, running live on this page.</h2>
-      <p>Conditions at major ports and reference exchange rates, pulled live. A small sample of the monitoring layer our platform clients see across their own shipments.</p>
-    </div>
-
-    <div class="signal-grid rev">
-      <div class="signal-box">
-        <div class="signal-head">
-          <h4>Port conditions</h4>
-          <span class="live-badge"><span class="live-dot"></span>Live</span>
-        </div>
-        <div id="ports"><p class="skel">Loading port conditions…</p></div>
-        <p class="updated" id="ports-updated"></p>
-      </div>
-
-      <div class="signal-box">
-        <div class="signal-head">
-          <h4>FX reference — base CAD</h4>
-          <span class="live-badge"><span class="live-dot"></span>Live</span>
-        </div>
-        <div id="fx"><p class="skel">Loading rates…</p></div>
-        <p class="updated" id="fx-updated"></p>
-      </div>
-    </div>
-    <p class="source-note">
-      Weather from Open-Meteo, used here as a proxy for disruption risk. Rates are European Central Bank
-      reference rates via Frankfurter. Neither is a substitute for carrier or booking data — client
-      deployments run on your own carrier, port and warehouse feeds.
-    </p>
-  </div>
-</section>
-
-<!-- ================= WHY NOW ================= -->
+<style>
+  /* why now */
+  .now{display:grid;grid-template-columns:repeat(3,1fr);gap:44px}
+  .now .n-fig{font-family:var(--display);font-size:40px;font-weight:700;letter-spacing:-.045em;color:var(--paper);line-height:1;font-variant-numeric:tabular-nums}
+  .now .n-fig.warm{color:var(--accent)}
+  .now .n-meta{font-family:var(--mono);font-size:11px;color:var(--faint);margin:9px 0 15px;letter-spacing:.02em}
+  .now h3{font-size:16.5px;letter-spacing:-.022em;margin-bottom:10px}
+  .now p{font-size:15px;color:var(--mute)}
+  .cite{font-size:12.5px;color:var(--faint);line-height:1.65;margin-top:42px;padding-top:24px;border-top:1px solid var(--line);max-width:88ch}
+</style>
 <section id="market">
-  <div class="wrap">
-    <div class="sec-head rev">
-      <span class="mono">Why now · reviewed 5 November 2026</span>
+  <div class="wrap sec">
+    <div class="head rv">
+      <span class="lab">Why now &middot; reviewed 31 December 2026</span>
       <h2>Three conditions making this a decision for this quarter.</h2>
     </div>
-
-    <div class="grid-line g3 rev">
-      <div class="brief-item">
-        <span class="mono">Trade</span>
-        <span class="brief-fig r">50%</span>
-        <span class="brief-delta">Section 338 · on ~US$20B of Canadian goods</span>
-        <h4>Origin compliance no longer guarantees anything</h4>
-        <p>The U.S. declined to renew CUSMA on July 1, 2026, triggering annual reviews, and the Section 338 tariffs in force since August 22 apply whether or not a good qualifies under the agreement. Section 232 duties on autos, steel and aluminum remain. Knowing your classification and origin position per SKU now changes landed cost directly — and has to be re-run every review cycle.</p>
+    <div class="now rv">
+      <div>
+        <div class="n-fig">50%</div>
+        <div class="n-meta">Section 338 · regardless of CUSMA origin</div>
+        <h3>Origin compliance stopped being a shield</h3>
+        <p>The 50% tariffs in force since August 22 apply whether or not a good qualifies under CUSMA, and the covered list has been revised repeatedly since. With the agreement under annual review and no deal signed, your classification and origin position is no longer a filing you complete once.</p>
       </div>
-      <div class="brief-item">
-        <span class="mono">Freight</span>
-        <span class="brief-fig a">$4,429</span>
-        <span class="brief-delta">Per FEU · −3% w/w · week ending 29 Oct 2026</span>
-        <h4>Rates are high, volatile and about to be tested</h4>
-        <p>Drewry's World Container Index sits near $4,429 per 40ft container, with Shanghai–Los Angeles at $7,514 and Shanghai–New York at $9,631. The U.S. National Retail Federation forecasts an 11% month-on-month drop in November ocean imports. Swings this size are exactly what routing and visibility work is built to absorb.</p>
+      <div>
+        <div class="n-fig warm">$4,924</div>
+        <div class="n-meta">Per FEU · +7% w/w · 31 Dec 2026</div>
+        <h3>Freight is at a two-year high</h3>
+        <p>Drewry's World Container Index has climbed four weeks running to its highest level since September 2024, with roughly 7% of East–West sailings facing cancellation into late January. Swings this size are what routing and visibility work exists to absorb.</p>
       </div>
-      <div class="brief-item">
-        <span class="mono">Capital</span>
-        <span class="brief-fig">2.50%</span>
-        <span class="brief-delta">Raised 28 Oct 2026 · next decision 9 Dec</span>
-        <h4>Borrowing just got more expensive</h4>
-        <p>The Bank of Canada raised its policy rate to 2.50% on October 28, after holding at 2.25% since October 2025. Capital-heavy fixes — new systems, new warehouse automation — got costlier to finance. Operational efficiency work that pays back inside a year did not.</p>
+      <div>
+        <div class="n-fig">2.75%</div>
+        <div class="n-meta">Raised 9 Dec · next call 27 Jan 2027</div>
+        <h3>Capital got more expensive, twice</h3>
+        <p>The Bank of Canada has raised twice since October, to the midpoint of its neutral range. New systems and warehouse automation became costlier to finance. Operational work that pays back inside a year did not.</p>
       </div>
     </div>
-
-    <p class="source-note">
-      Figures from Bank of Canada rate announcements, Drewry World Container Index reporting via Container
-      News and Freshplaza, USTR and White House trade notices, the USMCA joint-review record, and Gartner
-      supply chain AI survey coverage. Current as of November 5, 2026. Trade and freight conditions are
-      moving quickly this quarter — verify before quoting any figure to a client.
-    </p>
+    <p class="cite">Sources: Bank of Canada rate announcements and December 9 deliberations; Drewry World Container Index weekly assessments; USTR, White House and Congressional Research Service material on the Section 338 tariffs and the USMCA joint review; Gartner supply chain AI survey coverage; McKinsey AI adoption benchmarks. Trade and freight conditions are moving quickly — check any figure before quoting it to a client.</p>
   </div>
 </section>
 
-<!-- ================= PRINCIPLES ================= -->
+<style>
+  /* principles */
+  .prin{display:grid;grid-template-columns:1fr 1fr;gap:40px 56px}
+  .prin .lab{display:block;color:var(--accent);margin-bottom:11px}
+  .prin h3{font-size:17px;letter-spacing:-.025em;margin-bottom:9px}
+  .prin p{font-size:15px;color:var(--mute)}
+</style>
 <section id="principles">
-  <div class="wrap">
-    <div class="sec-head rev">
-      <span class="mono">How we work</span>
+  <div class="wrap sec">
+    <div class="head rv">
+      <span class="lab">How we work</span>
       <h2>Four commitments we'd rather lose work than break.</h2>
     </div>
-
-    <div class="prin rev">
-      <div class="prin-item">
-        <span class="mono">01</span>
-        <h4>Vendor-neutral, and paid only by you</h4>
-        <p>We take no referral fees or commissions from software vendors. If the right answer is a tool we didn't build, we'll name it — and if the right answer is to do nothing this year, we'll say that too.</p>
-      </div>
-      <div class="prin-item">
-        <span class="mono">02</span>
-        <h4>Fixed price before work starts</h4>
-        <p>Scope, fee and deliverables agreed in writing before the first interview. No hourly creep, and no invoice that surprises you at the end of a phase.</p>
-      </div>
-      <div class="prin-item">
-        <span class="mono">03</span>
-        <h4>Read-only until you say otherwise</h4>
-        <p>We connect to your systems without write access during discovery and piloting. AI recommendations run in shadow mode against your team's real decisions until the accuracy earns your trust.</p>
-      </div>
-      <div class="prin-item">
-        <span class="mono">04</span>
-        <h4>You keep everything</h4>
-        <p>Models, documentation, integration code and the roadmap are yours, with IP assigned in the contract. The goal is that your team can run it without us — including if you'd rather not keep us.</p>
-      </div>
+    <div class="prin rv">
+      <div><span class="lab">01</span><h3>Vendor-neutral, paid only by you</h3><p>No referral fees or commissions from software vendors. If the right answer is a tool we didn't build, we name it. If the right answer is to do nothing this year, we say that.</p></div>
+      <div><span class="lab">02</span><h3>Fixed price before work starts</h3><p>Scope, fee and deliverables in writing before the first interview. No hourly creep, and no invoice that surprises you at the end of a phase.</p></div>
+      <div><span class="lab">03</span><h3>Read-only until you say otherwise</h3><p>We connect without write access during discovery and piloting. Recommendations run in shadow mode against your team's real decisions until the accuracy earns your trust.</p></div>
+      <div><span class="lab">04</span><h3>You keep everything</h3><p>Models, documentation, integration code and the roadmap are yours, with IP assigned in the contract. Your team should be able to run it without us — including if you'd rather not keep us.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ================= FAQ ================= -->
+<style>
+  /* faq */
+  details{border-top:1px solid var(--line)}
+  details:last-of-type{border-bottom:1px solid var(--line)}
+  summary{list-style:none;cursor:pointer;padding:21px 0;display:flex;justify-content:space-between;gap:24px;align-items:baseline;font-size:17px;font-weight:600;color:var(--paper);letter-spacing:-.025em}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:'+';font-family:var(--mono);font-size:17px;color:var(--faint);flex:0 0 auto;transition:transform .2s,color .2s}
+  details[open] summary::after{transform:rotate(45deg);color:var(--accent)}
+  .ans{padding:0 0 22px;font-size:15.5px;color:var(--mute);max-width:72ch}
+</style>
 <section id="faq">
-  <div class="wrap">
-    <div class="sec-head rev">
-      <span class="mono">Common questions</span>
-      <h2>The things operators ask on the first call.</h2>
+  <div class="wrap sec">
+    <div class="head rv">
+      <span class="lab">Common questions</span>
+      <h2>What operators ask on the first call.</h2>
     </div>
-
-    <div class="faq rev">
-      <details>
-        <summary>Do we have to replace our ERP or WMS?</summary>
-        <div class="faq-body">No. The integration work sits on top of what you already run — read-only connections to your ERP, TMS or WMS, with the AI layer making recommendations against that data. Replacing a core system is a multi-year project with its own risks; if that genuinely is what you need, we'll tell you, but it isn't what we sell.</div>
-      </details>
-      <details>
-        <summary>Our data is a mess. Is it too early for this?</summary>
-        <div class="faq-body">That's the most common starting condition, and it's precisely what the audit measures. Rather than guessing, we score data quality and integration readiness against benchmarks and tell you which opportunities your data can support today and which need cleanup first. Plenty of mid-market operators turn out to have AI-ready data in at least one area without knowing it.</div>
-      </details>
-      <details>
-        <summary>How do you handle our operational data and security?</summary>
-        <div class="faq-body">Discovery and piloting run on read-only access, scoped to the systems in the engagement. Data handling, retention and confidentiality terms are set in the MSA before any connection is made, and we work within your security review process rather than around it. If your IT team needs a specific control in place first, that goes in the scope.</div>
-      </details>
-      <details>
-        <summary>What size company is too small?</summary>
-        <div class="faq-body">Below roughly $2M in revenue, the economics usually don't work — the payback on even a fixed-price audit takes too long against the spend you're trying to optimize. We'll say so on the first call rather than selling you an engagement that won't return. Above that, the question is complexity, not headcount.</div>
-      </details>
-      <details>
-        <summary>Can we stop after the audit?</summary>
-        <div class="faq-body">Yes, and some clients do. The audit is a standalone deliverable: a scorecard, a ranked opportunity list and a 12-month roadmap with budget ranges. It's written so you can take it to another firm, to an internal team, or to your board. Nothing in it commits you to the next engagement.</div>
-      </details>
-      <details>
-        <summary>How quickly do engagements start?</summary>
-        <div class="faq-body">An audit can usually start within a week or two of a signed scope. Integration and platform work depends on system access and your team's availability — realistically three to four weeks from signature to kickoff. We hold a small number of concurrent engagements deliberately, so lead time varies; we'll give you a real date, not an optimistic one.</div>
-      </details>
-      <details>
-        <summary>What do the prices on this page actually cover?</summary>
-        <div class="faq-body">They're typical starting points for a mid-market engagement, not quotes. The audit is genuinely fixed at the stated fee for a standard scope. Integration and platform figures move with the number of systems, sites and workflows involved, which is what scoping establishes. You'll have a firm number before anything starts.</div>
-      </details>
+    <div class="rv">
+      <details><summary>Do we have to replace our ERP or WMS?</summary><div class="ans">No. The work sits on top of what you already run — read-only connections to your ERP, TMS or WMS, with the AI layer making recommendations against that data. Replacing a core system is a multi-year project with its own risks. If that genuinely is what you need, we'll tell you, but it isn't what we sell.</div></details>
+      <details><summary>Our data is a mess. Is it too early?</summary><div class="ans">That's the most common starting condition, and it's what the audit measures. We score data quality and integration readiness against benchmarks and tell you which opportunities your data supports today and which need cleanup first. Plenty of operators turn out to have usable data in at least one area without knowing it.</div></details>
+      <details><summary>How do you handle our data and security?</summary><div class="ans">Discovery and piloting run on read-only access, scoped to the systems in the engagement. Data handling, retention and confidentiality terms are set in the agreement before any connection is made, and we work inside your security review rather than around it. If your IT team needs a specific control first, that goes in the scope.</div></details>
+      <details><summary>Can we stop after the audit?</summary><div class="ans">Yes, and some clients do. The audit is a standalone deliverable: a scorecard, a ranked opportunity list and a 12-month roadmap with budget ranges, written so you can take it to another firm, an internal team, or your board. Nothing in it commits you to the next engagement.</div></details>
+      <details><summary>What do the prices on this page cover?</summary><div class="ans">The audit is genuinely fixed at the stated fee for a standard scope. The integration and platform figures are typical starting points, not quotes — they move with the number of systems, sites and workflows involved, which is what scoping establishes. You'll have a firm number before anything starts.</div></details>
     </div>
   </div>
 </section>
 
-<!-- ================= CONTACT ================= -->
+<style>
+  /* contact */
+  .ct{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .ct h2{margin-bottom:18px}
+  .ct .lede-s{font-size:16.5px;color:var(--mute);max-width:42ch;margin-bottom:30px}
+  .meta div{display:flex;justify-content:space-between;gap:18px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+  .meta div:last-child{border-bottom:1px solid var(--line)}
+  .meta dt{color:var(--faint)}
+  .meta dd{color:var(--paper);text-align:right}
+  .meta a{color:var(--paper)}
+  .meta a:hover{color:var(--accent)}
+  .form{border:1px solid var(--line);background:var(--raise);padding:32px}
+  .form textarea{width:100%;background:var(--ink);border:1px solid var(--line-2);color:var(--paper);padding:12px 14px;font-family:var(--display);font-size:15.5px;border-radius:2px;resize:vertical;min-height:104px}
+  .form textarea:focus{border-color:var(--accent);outline:none}
+  .form .btn{width:100%;justify-content:center;margin-top:4px}
+  .msg{font-size:13.5px;color:var(--mute);margin-top:14px;line-height:1.6}
+  .msg a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+</style>
 <section id="contact">
-  <div class="wrap contact">
-    <div class="rev">
-      <span class="mono" style="display:block;margin-bottom:18px">Get started</span>
+  <div class="wrap sec ct">
+    <div class="rv">
+      <span class="lab" style="display:block;margin-bottom:16px">Get started</span>
       <h2>Start with a conversation, not a proposal.</h2>
-      <p class="contact-p">
-        Tell us where planning breaks down today. If an audit is the right next step we'll say so, and
-        if it isn't, we'll tell you that too.
-      </p>
-      <div class="contact-meta">
-        <div><span>Email</span><a href="mailto:info@emirg-group.com">info@emirg-group.com</a></div>
-        <div><span>Based in</span><span>Ontario, Canada</span></div>
-        <div><span>Serving</span><span>Canada, nationally</span></div>
-        <div><span>First response</span><span>Within one business day</span></div>
-        <div><span>Call length</span><span>30 minutes, no deck</span></div>
-      </div>
+      <p class="lede-s">Tell us where planning breaks down today. If an audit is the right next step we'll say so, and if it isn't, we'll say that too.</p>
+      <dl class="meta">
+        <div><dt>Email</dt><dd><a href="mailto:info@emirg-group.com">info@emirg-group.com</a></dd></div>
+        <div><dt>Based in</dt><dd>Ontario, Canada</dd></div>
+        <div><dt>Serving</dt><dd>Canada, nationally</dd></div>
+        <div><dt>First response</dt><dd>One business day</dd></div>
+        <div><dt>Call length</dt><dd>30 minutes, no deck</dd></div>
+      </dl>
     </div>
 
-    <form id="contact-form" class="rev">
-      <div class="field">
-        <label for="f-name">Your name</label>
-        <input type="text" id="f-name" required autocomplete="name" />
-      </div>
-      <div class="field">
-        <label for="f-company">Company</label>
-        <input type="text" id="f-company" required autocomplete="organization" />
-      </div>
-      <div class="field">
-        <label for="f-email">Work email</label>
-        <input type="email" id="f-email" required autocomplete="email" />
-      </div>
-      <div class="field">
-        <label for="f-industry">Industry</label>
-        <select id="f-industry"></select>
-      </div>
-      <div class="field">
-        <label for="f-msg">What's breaking down today?</label>
-        <textarea id="f-msg" placeholder="e.g. Our planners rebuild the forecast in Excel every week and we still miss delivery windows."></textarea>
-      </div>
-      <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; margin-top:4px">Send enquiry <span class="arw">→</span></button>
-      <p class="calc-note" id="form-note">Opens in your email client, addressed to info@emirg-group.com.</p>
+    <form class="form rv" id="enq">
+      <div class="fld"><label for="f-name">Your name</label><input type="text" id="f-name" autocomplete="name" required /></div>
+      <div class="fld"><label for="f-co">Company</label><input type="text" id="f-co" autocomplete="organization" required /></div>
+      <div class="fld"><label for="f-mail">Work email</label><input type="email" id="f-mail" autocomplete="email" required /></div>
+      <div class="fld"><label for="f-ind">Industry</label><select id="f-ind"></select></div>
+      <div class="fld"><label for="f-note">What's breaking down today?</label><textarea id="f-note" placeholder="Our planners rebuild the forecast in Excel every week and we still miss delivery windows."></textarea></div>
+      <button type="submit" class="btn fill">Copy enquiry <span class="ar">&rarr;</span></button>
+      <p class="msg" id="f-msg">Copies your details to the clipboard, ready to paste into an email to <a href="mailto:info@emirg-group.com">info@emirg-group.com</a>.</p>
     </form>
   </div>
 </section>
 
+<style>
+  footer{border-top:1px solid var(--line);padding:38px 0}
+  .ft{display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap}
+  .ft p{font-size:13px;color:var(--faint)}
+  .ft a:hover{color:var(--accent)}
+  .rv{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,1,.36,1)}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+  @media (max-width:1000px){
+    .now,.run{grid-template-columns:1fr 1fr}
+    .svc-cols,.calc,.ct{grid-template-columns:1fr;gap:40px}
+    .calc{gap:1px}
+  }
+  @media (max-width:700px){
+    :root{--gut:20px}
+    .hero{padding:62px 0 54px}
+    .sec,.gap{padding-top:62px;padding-bottom:62px}
+    .gap-grid,.fit,.prin,.now,.run{grid-template-columns:1fr;gap:40px}
+    .calc > div,.form{padding:24px}
+    .out b{font-size:21px}
+    .eg p{min-height:0}
+  }
+</style>
 <footer>
-  <div class="wrap foot">
-    <span class="logo">EMIRG<i>.</i>GROUP</span>
-    <p>AI integration and supply chain innovation · Ontario, Canada</p>
-    <p><a href="mailto:info@emirg-group.com">info@emirg-group.com</a> · &copy; <span id="year"></span></p>
+  <div class="wrap ft">
+    <span class="mark">EMIRG<b>.</b>GROUP</span>
+    <p>AI integration and supply chain innovation &middot; Ontario, Canada</p>
+    <p><a href="mailto:info@emirg-group.com">info@emirg-group.com</a></p>
   </div>
 </footer>
 
 <script>
-/* ================= industry use cases ================= */
-const INDUSTRIES = ['3PL / Freight Forwarding','Manufacturing','Automotive Supply Chain','Cold Chain','Retail / E-commerce','Food & Beverage','Healthcare Logistics','Customs / Trade Compliance'];
+const INDUSTRIES=['3PL / Freight Forwarding','Manufacturing','Automotive Supply Chain','Cold Chain','Retail / E-commerce','Food & Beverage','Healthcare Logistics','Customs / Trade Compliance'];
 
-const USE_CASES = {
-  audit: {
-    '3PL / Freight Forwarding': 'For a 3PL, the audit maps how quote generation, carrier selection and track-and-trace are handled today — and scores which one automation would pay back fastest given your TMS data quality.',
-    'Manufacturing': 'For a manufacturer, the audit benchmarks demand planning, production scheduling and supplier lead-time data — the three areas where mid-market plants most often have AI-ready data without knowing it.',
-    'Automotive Supply Chain': 'For automotive suppliers, the audit focuses on line-down risk: how early your systems can see a disrupted inbound part, and whether your EDI and supplier data can support predictive alerts.',
-    'Cold Chain': 'For cold chain operators, the audit maps temperature data capture, excursion response workflows and spoilage accounting — quantifying what better prediction would save per lane.',
-    'Retail / E-commerce': 'For retail and e-commerce, the audit scores forecast accuracy by category, fulfillment cost per order and returns data quality — usually surfacing quick wins in reorder automation.',
-    'Food & Beverage': 'For food and beverage distributors, the audit evaluates shelf-life-aware planning, seasonal forecast accuracy and traceability data, with first-expired-first-out automation potential ranked.',
-    'Healthcare Logistics': 'For healthcare logistics, the audit reviews compliance data trails, temperature-controlled lane monitoring and expiry management — mapping where AI reduces risk, not just cost.',
-    'Customs / Trade Compliance': 'For customs and trade teams, the audit assesses HS classification consistency, document processing volume and audit-trail completeness — where document AI usually has dramatic payback.'
+const EG={
+  audit:{
+    '3PL / Freight Forwarding':'The audit maps how quote generation, carrier selection and track-and-trace run today, and scores which one automation pays back fastest given your TMS data quality.',
+    'Manufacturing':'The audit benchmarks demand planning, production scheduling and supplier lead-time data — the three areas where mid-market plants most often already hold usable data.',
+    'Automotive Supply Chain':'The audit focuses on line-down risk: how early your systems see a disrupted inbound part, and whether your EDI and supplier data can carry predictive alerts.',
+    'Cold Chain':'The audit maps temperature capture, excursion response and spoilage accounting, quantifying what better prediction would save per lane.',
+    'Retail / E-commerce':'The audit scores forecast accuracy by category, fulfilment cost per order and returns data quality, usually surfacing quick wins in reorder automation.',
+    'Food & Beverage':'The audit evaluates shelf-life-aware planning, seasonal forecast accuracy and traceability data, ranking first-expired-first-out automation potential.',
+    'Healthcare Logistics':'The audit reviews compliance trails, temperature-controlled lane monitoring and expiry management, mapping where AI reduces risk rather than just cost.',
+    'Customs / Trade Compliance':'The audit assesses HS classification consistency, document volume and audit-trail completeness, where document AI usually has the sharpest payback.'
   },
-  integration: {
-    '3PL / Freight Forwarding': 'For a 3PL, the first automated decision is usually carrier selection or spot-quote pricing — pulling from your TMS and rate tables so quotes go out in minutes with margin protected.',
-    'Manufacturing': 'For a manufacturer, we typically automate reorder points and safety stock first. The AI layer reads your ERP consumption data and recommends, then places, replenishment orders.',
-    'Automotive Supply Chain': 'For automotive suppliers, the pilot is usually inbound disruption alerts — the AI layer watches supplier ASNs and carrier feeds to flag at-risk parts days before a line stoppage.',
-    'Cold Chain': 'For cold chain, we start with excursion-risk routing: the AI layer scores each lane and load combination for temperature risk before dispatch, not after the claim.',
-    'Retail / E-commerce': 'For retail and e-commerce, the pilot is usually automated replenishment by store or channel — the AI layer converts forecasts into purchase orders your team approves in one click.',
-    'Food & Beverage': 'For food and beverage, we automate shelf-life-aware allocation first — the AI layer decides which stock ships where based on remaining life and demand, cutting spoilage write-offs.',
-    'Healthcare Logistics': 'For healthcare logistics, the first workflow is usually compliance-safe exception handling — the AI layer routes temperature or chain-of-custody exceptions with a full audit trail.',
-    'Customs / Trade Compliance': 'For customs teams, the pilot is document AI: commercial invoices and packing lists read, classified and matched to declarations automatically, with humans reviewing only the exceptions.'
+  integration:{
+    '3PL / Freight Forwarding':'The first automated decision is usually carrier selection or spot-quote pricing, drawing on your TMS and rate tables so quotes go out in minutes with margin protected.',
+    'Manufacturing':'We typically automate reorder points and safety stock first. The layer reads ERP consumption data, recommends replenishment, then places it.',
+    'Automotive Supply Chain':'The pilot is usually inbound disruption alerts: the layer watches supplier ASNs and carrier feeds to flag at-risk parts days before a line stoppage.',
+    'Cold Chain':'We start with excursion-risk routing, scoring each lane and load combination for temperature risk before dispatch rather than after the claim.',
+    'Retail / E-commerce':'The pilot is usually replenishment by store or channel, converting forecasts into purchase orders your team approves in one click.',
+    'Food & Beverage':'We automate shelf-life-aware allocation first, deciding which stock ships where on remaining life and demand, cutting spoilage write-offs.',
+    'Healthcare Logistics':'The first workflow is usually compliance-safe exception handling, routing temperature or chain-of-custody exceptions with a full audit trail.',
+    'Customs / Trade Compliance':'The pilot is document AI: invoices and packing lists read, classified and matched to declarations automatically, with people reviewing only exceptions.'
   },
-  visibility: {
-    '3PL / Freight Forwarding': 'For a 3PL, the platform becomes a customer-facing differentiator — branded tracking portals and proactive delay notifications that win RFPs against bigger competitors.',
-    'Manufacturing': 'For a manufacturer, the platform focuses on inbound visibility: every component shipment tied to a production order, so planners see line impact the moment an ETA slips.',
-    'Automotive Supply Chain': 'For automotive, the platform tracks multi-tier — not just your suppliers, but theirs — surfacing the tier-2 disruption that would otherwise reach you as a missed delivery.',
-    'Cold Chain': 'For cold chain, every shipment carries live temperature alongside location. One screen shows what is late and what is warming, ranked by product value at risk.',
-    'Retail / E-commerce': 'For retail and e-commerce, the platform links inbound POs to promise dates, so customer service sees delays before customers do and merchandising sees them before stockouts.',
-    'Food & Beverage': 'For food and beverage, the platform pairs location with remaining shelf life — flagging loads that will arrive with too little life left to sell, while rerouting is still possible.',
-    'Healthcare Logistics': 'For healthcare logistics, the platform provides regulator-ready chain of custody: every handoff, temperature reading and exception logged and exportable for audits.',
-    'Customs / Trade Compliance': 'For customs-heavy flows, the platform tracks clearance status alongside physical movement, showing which shipments are stuck in documentation against those physically delayed.'
+  visibility:{
+    '3PL / Freight Forwarding':'The platform becomes customer-facing: branded tracking portals and proactive delay notifications that win RFPs against larger competitors.',
+    'Manufacturing':'The platform focuses on inbound visibility, tying every component shipment to a production order so planners see line impact the moment an ETA slips.',
+    'Automotive Supply Chain':'The platform tracks multi-tier — not only your suppliers but theirs — surfacing the tier-2 disruption that would otherwise arrive as a missed delivery.',
+    'Cold Chain':'Every shipment carries live temperature alongside location. One screen shows what is late and what is warming, ranked by product value at risk.',
+    'Retail / E-commerce':'The platform links inbound POs to promise dates, so service sees delays before customers do and merchandising sees them before stockouts.',
+    'Food & Beverage':'The platform pairs location with remaining shelf life, flagging loads that will arrive with too little life to sell while rerouting is still possible.',
+    'Healthcare Logistics':'The platform provides regulator-ready chain of custody: every handoff, temperature reading and exception logged and exportable for audit.',
+    'Customs / Trade Compliance':'The platform tracks clearance status alongside physical movement, separating shipments stuck in documentation from those physically delayed.'
   }
 };
 
-let activeIndustry = INDUSTRIES[0];
+let industry=INDUSTRIES[0];
 
-function renderIndustries() {
-  const wrap = document.getElementById('indswitch');
-  wrap.innerHTML = '';
-  INDUSTRIES.forEach(name => {
-    const b = document.createElement('button');
-    b.className = 'ind-chip' + (name === activeIndustry ? ' on' : '');
-    b.textContent = name;
-    b.type = 'button';
-    b.setAttribute('role', 'tab');
-    b.setAttribute('aria-selected', name === activeIndustry ? 'true' : 'false');
-    b.addEventListener('click', () => { activeIndustry = name; renderIndustries(); renderUseCases(); });
-    wrap.appendChild(b);
+function drawChips(){
+  const w=document.getElementById('chips');
+  w.textContent='';
+  INDUSTRIES.forEach(n=>{
+    const b=document.createElement('button');
+    b.type='button'; b.className='chip'; b.textContent=n; b.setAttribute('role','tab');
+    b.setAttribute('aria-selected',n===industry?'true':'false');
+    b.addEventListener('click',()=>{industry=n;drawChips();drawEg();});
+    w.appendChild(b);
   });
-  const sel = document.getElementById('f-industry');
-  if (sel && !sel.options.length) {
-    INDUSTRIES.forEach(n => { const o = document.createElement('option'); o.textContent = n; sel.appendChild(o); });
-  }
+  const sel=document.getElementById('f-ind');
+  if(sel&&!sel.options.length){INDUSTRIES.forEach(n=>{const o=document.createElement('option');o.textContent=n;sel.appendChild(o);});}
 }
 
-function renderUseCases() {
-  ['audit','integration','visibility'].forEach(key => {
-    const el = document.querySelector('[data-usecase="' + key + '"]');
-    if (!el) return;
-    el.style.opacity = '0';
-    setTimeout(() => { el.textContent = USE_CASES[key][activeIndustry] || ''; el.style.opacity = '1'; }, 140);
+function drawEg(){
+  ['audit','integration','visibility'].forEach(k=>{
+    const el=document.querySelector('[data-eg="'+k+'"]');
+    if(!el)return;
+    el.style.opacity='0';
+    setTimeout(()=>{el.textContent=EG[k][industry]||'';el.style.opacity='1';},130);
   });
 }
 
-/* ================= payback calculator ================= */
-const SERVICE_MODEL = {
-  audit:       { base: 15000, eff: 5,
-                 note: 'The audit doesn\'t generate the savings — it identifies and sizes them. The figure reflects quick wins a typical audit surfaces in the first year.' },
-  integration: { base: 75000, eff: 12,
-                 note: 'Based on automating one to two high-volume planning decisions, in line with the ~12.7% average logistics cost reduction McKinsey reports for AI adopters. Savings usually begin partway through the pilot.' },
-  visibility:  { base: 90000, eff: 8,
-                 note: 'Savings here come from avoided expedites, fewer SLA penalties and less manual chasing. Customer retention gains are real but not counted above.' },
-  forecast:    { base: 80000, eff: 15,
-                 note: 'Assumes savings split between reduced stockouts and lower carrying cost on excess inventory; published forecast-error reductions range from 20% to 50%.' },
-  route:       { base: 70000, eff: 12,
-                 note: 'Assumes savings across fuel, driver hours and missed delivery windows on your current network.' },
-  warehouse:   { base: 40000, eff: 18,
-                 note: 'Reflects the payback on the automation investments the advisory ranks — not the advisory fee alone.' }
+/* payback */
+const MODEL={
+  audit:{base:15000,eff:5,note:'The audit does not create the savings; it finds and sizes them. This reflects the quick wins a typical audit surfaces in the first year.'},
+  integration:{base:75000,eff:12,note:'Based on automating one to two high-volume planning decisions, close to the 12.7% average logistics cost reduction McKinsey reports for AI adopters. Savings usually begin partway through the pilot.'},
+  visibility:{base:90000,eff:8,note:'Savings come from avoided expedites, fewer SLA penalties and less manual chasing. Retention gains are real but not counted here.'},
+  forecast:{base:80000,eff:15,note:'Splits savings between fewer stockouts and lower carrying cost on excess inventory; published forecast-error reductions run 20% to 50%.'},
+  route:{base:70000,eff:12,note:'Assumes savings across fuel, driver hours and missed delivery windows on your current network.'},
+  warehouse:{base:40000,eff:18,note:'Reflects payback on the automation investments the advisory ranks, not the advisory fee alone.'}
 };
+const cash=n=>'$'+Math.round(n).toLocaleString('en-CA');
 
-const money = n => '$' + Math.round(n).toLocaleString('en-CA');
-
-function updateCalc() {
-  const key = document.getElementById('calc-service').value;
-  const spend = Math.max(0, Number(document.getElementById('calc-spend').value) || 0);
-  const sizeMult = Number(document.getElementById('calc-size').value);
-  const m = SERVICE_MODEL[key];
-
-  const savings = spend * (m.eff / 100);
-  const invest = m.base * sizeMult;
-  const net3 = (savings * 3) - invest;
-  const months = savings > 0 ? invest / (savings / 12) : 0;
-
-  document.getElementById('r-savings').textContent = savings > 0 ? money(savings) + ' / yr' : '—';
-  document.getElementById('r-invest').textContent = money(invest);
-  document.getElementById('r-payback').textContent =
-    savings <= 0 ? '—' : (months < 1 ? 'Under 1 month' : (months > 60 ? 'Over 5 years' : months.toFixed(1) + ' months'));
-
-  const netEl = document.getElementById('r-net');
-  netEl.textContent = net3 >= 0 ? money(net3) : '−' + money(Math.abs(net3));
-  netEl.classList.toggle('pos', net3 >= 0);
-
-  document.getElementById('r-note').textContent =
-    m.note + ' Assumes a ' + m.eff + '% efficiency gain on the spend entered. Illustrative only — real scoping happens on a call.';
+function calc(){
+  const k=document.getElementById('c-svc').value;
+  const spend=Math.max(0,Number(document.getElementById('c-spend').value)||0);
+  const mult=Number(document.getElementById('c-size').value);
+  const m=MODEL[k];
+  const save=spend*(m.eff/100), inv=m.base*mult, net=save*3-inv;
+  const months=save>0?inv/(save/12):0;
+  document.getElementById('r-save').textContent=save>0?cash(save)+' / yr':'—';
+  document.getElementById('r-inv').textContent=cash(inv);
+  document.getElementById('r-pay').textContent=save<=0?'—':months<1?'Under 1 month':months>60?'Over 5 years':months.toFixed(1)+' months';
+  const ne=document.getElementById('r-net');
+  ne.textContent=net>=0?cash(net):'\u2212'+cash(Math.abs(net));
+  ne.classList.toggle('up',net>=0);
+  document.getElementById('r-note').textContent=m.note+' Assumes a '+m.eff+'% efficiency gain on the spend entered. Illustrative only — real scoping happens on a call.';
 }
 
-/* ================= live: ports ================= */
-const PORTS = [
-  { name: 'Vancouver',   lat: 49.29, lon: -123.11 },
-  { name: 'Montreal',    lat: 45.55, lon: -73.54 },
-  { name: 'Los Angeles', lat: 33.74, lon: -118.27 },
-  { name: 'Rotterdam',   lat: 51.95, lon: 4.14 },
-  { name: 'Shanghai',    lat: 31.23, lon: 121.47 },
-  { name: 'Singapore',   lat: 1.26,  lon: 103.82 }
-];
-
-const WX = {0:'Clear',1:'Mainly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Freezing fog',51:'Light drizzle',53:'Drizzle',55:'Dense drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Heavy freezing rain',71:'Light snow',73:'Snow',75:'Heavy snow',80:'Light showers',81:'Showers',82:'Violent showers',85:'Snow showers',86:'Heavy snow showers',95:'Thunderstorm',96:'Storm with hail',99:'Severe storm'};
-const SEVERE = [65,66,67,75,82,86,95,96,99];
-
-function riskLevel(code, wind) {
-  if (SEVERE.includes(code) || wind >= 50) return ['High', 'high'];
-  if (wind >= 30 || [63,73,81,85].includes(code)) return ['Moderate', 'mod'];
-  return ['Normal', 'low'];
-}
-
-let portState = null;
-
-async function loadPorts() {
-  const el = document.getElementById('ports');
-  try {
-    const results = await Promise.all(PORTS.map(async p => {
-      const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=' + p.lat + '&longitude=' + p.lon + '&current_weather=true');
-      if (!r.ok) throw new Error('fetch failed');
-      const d = await r.json();
-      return { p, cw: d.current_weather };
-    }));
-
-    el.innerHTML = results.map(({ p, cw }) => {
-      const [label, cls] = riskLevel(cw.weathercode, cw.windspeed);
-      return '<div class="port-row"><div><div class="port-name">' + p.name + '</div>' +
-             '<div class="port-cond">' + (WX[cw.weathercode] || 'Conditions') + ' · ' + Math.round(cw.temperature) + '°C · ' + Math.round(cw.windspeed) + ' km/h</div></div>' +
-             '<span class="risk ' + cls + '">' + label + '</span></div>';
-    }).join('');
-
-    document.getElementById('ports-updated').textContent =
-      'Updated ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-
-    const elevated = results.filter(({ cw }) => riskLevel(cw.weathercode, cw.windspeed)[1] !== 'low').length;
-    portState = { total: results.length, elevated };
-    renderTicker();
-  } catch (e) {
-    el.innerHTML = '<p class="skel">Port conditions are unavailable right now. Refresh the page to try again.</p>';
-  }
-}
-
-/* ================= live: fx ================= */
-let fxState = null;
-
-async function loadFX() {
-  const el = document.getElementById('fx');
-  try {
-    const r = await fetch('https://api.frankfurter.dev/v1/latest?base=CAD&symbols=USD,EUR,GBP,CNY,MXN');
-    if (!r.ok) throw new Error('fetch failed');
-    const d = await r.json();
-    el.innerHTML = Object.entries(d.rates).map(([k, v]) =>
-      '<div class="fx-row"><span class="fx-pair">CAD → ' + k + '</span><span class="fx-val">' + v.toFixed(4) + '</span></div>'
-    ).join('');
-    document.getElementById('fx-updated').textContent = 'ECB reference rates, ' + (d.date || 'today');
-    fxState = { usd: d.rates.USD, eur: d.rates.EUR, date: d.date };
-    renderTicker();
-  } catch (e) {
-    el.innerHTML = '<p class="skel">Exchange rates are unavailable right now. Refresh the page to try again.</p>';
-  }
-}
-
-/* ================= hero ticker ================= */
-function renderTicker() {
-  const items = [];
-  if (fxState) {
-    items.push({ k: 'CAD / USD', v: fxState.usd.toFixed(4), c: '' });
-    items.push({ k: 'CAD / EUR', v: fxState.eur.toFixed(4), c: '' });
-  }
-  if (portState) {
-    const cls = portState.elevated === 0 ? 'g' : (portState.elevated > 2 ? 'r' : 'a');
-    items.push({ k: 'Ports at elevated risk', v: portState.elevated + ' of ' + portState.total, c: cls });
-  }
-  items.push({ k: 'BoC policy rate', v: '2.50%', c: '' });
-  items.push({ k: 'Drewry WCI / FEU', v: '$4,429', c: 'a' });
-
-  if (!items.length) return;
-  document.getElementById('ticker').innerHTML = items.map(i =>
-    '<div class="ti"><span class="ti-k">' + i.k + '</span><span class="ti-v ' + i.c + '">' + i.v + '</span></div>'
-  ).join('');
-}
-
-/* ================= contact form ================= */
-document.getElementById('contact-form').addEventListener('submit', e => {
+/* enquiry → clipboard */
+document.getElementById('enq').addEventListener('submit',async e=>{
   e.preventDefault();
-  const v = id => document.getElementById(id).value.trim();
-  const body = encodeURIComponent(
-    'Name: ' + v('f-name') + '\nCompany: ' + v('f-company') + '\nEmail: ' + v('f-email') +
-    '\nIndustry: ' + document.getElementById('f-industry').value + '\n\n' + v('f-msg')
-  );
-  window.location.href = 'mailto:info@emirg-group.com?subject=' +
-    encodeURIComponent('Enquiry from ' + v('f-company')) + '&body=' + body;
-  document.getElementById('form-note').textContent = 'Your email client should now be open with the message ready to send.';
-});
-
-/* ================= nav ================= */
-const toggle = document.getElementById('navtoggle');
-const links = document.getElementById('navlinks');
-toggle.addEventListener('click', () => {
-  const open = links.classList.toggle('open');
-  toggle.setAttribute('aria-expanded', String(open));
-  toggle.textContent = open ? '✕' : '☰';
-});
-links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-  links.classList.remove('open');
-  toggle.textContent = '☰';
-  toggle.setAttribute('aria-expanded', 'false');
-}));
-
-/* ================= scroll progress ================= */
-const bar = document.getElementById('progress');
-let ticking = false;
-window.addEventListener('scroll', () => {
-  if (ticking) return;
-  ticking = true;
-  requestAnimationFrame(() => {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
-    ticking = false;
-  });
-}, { passive: true });
-
-/* ================= reveal + counters ================= */
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-function countUp(el) {
-  const target = Number(el.dataset.count);
-  if (!target || reduceMotion) return;
-  const prefix = el.dataset.prefix || '';
-  const suffix = el.dataset.suffix || '';
-  const dur = 1100;
-  const start = performance.now();
-  const fmt = n => prefix + Math.round(n).toLocaleString('en-CA') + suffix;
-  function frame(now) {
-    const p = Math.min((now - start) / dur, 1);
-    el.textContent = fmt(target * (1 - Math.pow(1 - p, 3)));
-    if (p < 1) requestAnimationFrame(frame);
+  const v=id=>document.getElementById(id).value.trim();
+  const text='Name: '+v('f-name')+'\nCompany: '+v('f-co')+'\nEmail: '+v('f-mail')+
+    '\nIndustry: '+document.getElementById('f-ind').value+'\n\n'+v('f-note');
+  const msg=document.getElementById('f-msg');
+  try{
+    await navigator.clipboard.writeText(text);
+    msg.innerHTML='Copied. Paste it into an email to <a href="mailto:info@emirg-group.com">info@emirg-group.com</a> — nothing has been sent yet.';
+  }catch(err){
+    msg.innerHTML='Copying was blocked by your browser. Email the details to <a href="mailto:info@emirg-group.com">info@emirg-group.com</a> instead.';
   }
-  requestAnimationFrame(frame);
-}
+});
 
-const io = new IntersectionObserver(entries => {
-  entries.forEach(en => {
-    if (!en.isIntersecting) return;
+/* reveal + rules */
+const io=new IntersectionObserver(es=>{
+  es.forEach(en=>{
+    if(!en.isIntersecting)return;
     en.target.classList.add('in');
-    en.target.querySelectorAll('.gap-fill, .tl-bar').forEach(f => { f.style.width = (f.dataset.w || 100) + '%'; });
-    en.target.querySelectorAll('[data-count]').forEach(countUp);
+    en.target.querySelectorAll('[data-w]').forEach(i=>{i.style.width=i.dataset.w+'%';});
     io.unobserve(en.target);
   });
-}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+},{threshold:.14,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
-document.querySelectorAll('.rev').forEach(el => io.observe(el));
-
-/* ================= init ================= */
-document.getElementById('year').textContent = new Date().getFullYear();
-['calc-service','calc-spend','calc-size'].forEach(id =>
-  document.getElementById(id).addEventListener('input', updateCalc));
-
-renderIndustries();
-renderUseCases();
-updateCalc();
-renderTicker();
-loadPorts();
-loadFX();
+['c-svc','c-spend','c-size'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
+drawChips(); drawEg(); calc();
 </script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
